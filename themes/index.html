@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أشكال الكشكول — اختار واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9ecee;color:#14161a;font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+.intro{max-width:1100px;margin:0 auto;padding:22px 16px 6px}
+.intro h1{margin:0 0 6px;font-size:28px}
+.intro p{margin:0;color:#5b6670}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jump a{padding:8px 16px;border-radius:999px;background:#fff;color:#14161a;text-decoration:none;border:1px solid #cfd6da;font-weight:500}
+.opt{max-width:1100px;margin:26px auto 0;padding:0 16px}
+.opt>h2{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:10px}
+.opt>h2 span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#14161a;color:#fff;font-size:17px}
+.opt>p{margin:0 0 12px;color:#5b6670}
+.frame{border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.16)}
+/* ---------- shared mockup structure ---------- */
+.m header{padding:18px 18px 22px}
+.m .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.m h3{margin:0;font-size:clamp(24px,3.6vw,36px);line-height:1.1}
+.m .acc{display:flex;gap:8px;flex-wrap:wrap}
+.m .sel,.m .hb{min-height:42px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font-size:15px}
+.m .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.m .fig small{display:block;font-size:14px;opacity:.85}
+.m .fig b{display:block;font-size:clamp(20px,3.2vw,32px);line-height:1.15;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.m .fig i{display:block;font-style:normal;font-size:13px;min-height:1.3em}
+.m main{padding:0 18px 18px}
+.m .mode{display:flex;gap:8px;padding-top:14px}
+.m .mode span{padding:8px 16px;border-radius:999px;font-size:15px}
+.m .form{display:grid;grid-template-columns:120px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:12px 0 14px}
+.m .form label{display:block;font-size:13px}
+.m .in{min-height:44px;border-radius:10px;padding:0 12px;display:flex;align-items:center;font-size:15px}
+.m .btn{min-height:44px;padding:0 20px;border-radius:10px;display:inline-flex;align-items:center;font-weight:700}
+.m table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.m th{text-align:start;font-weight:500;font-size:13px;padding:8px 10px}
+.m td{padding:11px 10px}
+.m .n{text-align:left;direction:ltr;white-space:nowrap}
+.m .d{white-space:nowrap}
+.m tfoot td{font-weight:700}
+.m tr.op td{font-style:italic}
+@media(max-width:720px){.m .form{grid-template-columns:1fr 1fr}.m .form .w,.m .form .btn{grid-column:1/-1}.m .figs{grid-template-columns:1fr 1fr}.m .figs .main{grid-column:1/-1}.m table{font-size:13px}.m th,.m td{padding:8px 5px}}
+
+/* 1) ورقي كلاسيك */
+.paper{background:#fbf5e6;color:#1f2a44;font-family:"Amiri",serif;font-size:17px}
+.paper header{background:#6b3f1d;color:#fdf3dc;border-bottom:4px double #c8a26a}
+.paper .sel{background:#fdf3dc;color:#3b2410}.paper .hb{border:1px solid #d9b887;color:#fdf3dc}
+.paper .fig b{font-family:"Amiri",serif}
+.paper .mode span{border:1px solid #c9b48a}.paper .mode .on{background:#6b3f1d;color:#fdf3dc;border-color:#6b3f1d}
+.paper .form{border-bottom:2px solid #6b3f1d}
+.paper .form label{color:#7a6a4f}.paper .in{background:#fffaf0;border:1px solid #d8c7a4;color:#9a8a6c}
+.paper .btn{background:#1f2a44;color:#fbf5e6}
+.paper table{background:repeating-linear-gradient(#fbf5e6 0 39px,#cfdbe8 39px 40px);position:relative}
+.paper th{color:#7a2b22;border-bottom:2px solid #c0392b;font-size:15px;height:40px;padding:0 10px}
+.paper td{border:0;height:40px;padding:0 10px}
+.paper td:first-child{border-left:2px solid #e2a9a1}
+.paper .ret td{color:#c0392b}
+.paper tfoot td{border-top:3px double #1f2a44}
+.paper .neg{color:#c0392b}
+/* 2) حديث فاتح */
+.modern{background:#f6f8fa;color:#14161a}
+.modern header{background:#fff;color:#14161a;border-bottom:1px solid #e3e8ec}
+.modern h3{color:#0b5d63}
+.modern .sel{background:#f2f6f7;border:1px solid #dde3e6}.modern .hb{border:1px solid #dde3e6;color:#0b5d63}
+.modern .figs{gap:14px}
+.modern .fig{background:#fff;border:1px solid #e3e8ec;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(16,24,40,.05)}
+.modern .fig small{color:#5b6670;opacity:1}.modern .main{background:#0b5d63;color:#fff;border-color:#0b5d63}.modern .main small{color:#cfe7e8}
+.modern .fig i{color:#b42318}
+.modern .mode span{background:#fff;border:1px solid #dde3e6}.modern .mode .on{background:#0b5d63;color:#fff;border-color:#0b5d63}
+.modern .form{background:#fff;border:1px solid #e3e8ec;border-radius:14px;padding:14px;margin:12px 0}
+.modern .form label{color:#5b6670}.modern .in{background:#f6f8fa;border:1px solid #e3e8ec;color:#9aa5ad}
+.modern .btn{background:#0b5d63;color:#fff}
+.modern .tbl{background:#fff;border:1px solid #e3e8ec;border-radius:14px;overflow:hidden}
+.modern th{background:#f6f8fa;color:#5b6670;border-bottom:1px solid #e3e8ec}
+.modern td{border-bottom:1px solid #eef1f3}
+.modern .ret td{color:#b42318;background:#fff5f4}
+.modern tfoot td{background:#f2f6f7;border-bottom:0}
+.modern .neg{color:#b42318}.modern .bal{font-weight:700}
+/* 3) داكن */
+.dark{background:#0e1316;color:#e6edf0}
+.dark header{background:#0e1316;border-bottom:1px solid #22303a}
+.dark h3{color:#e6edf0}
+.dark .sel{background:#1a2329;border:1px solid #2a3943;color:#e6edf0}.dark .hb{border:1px solid #2a3943;color:#9fe2c4}
+.dark .fig{background:#151d22;border:1px solid #22303a;border-radius:14px;padding:12px 14px}
+.dark .fig small{color:#8a9ba5;opacity:1}
+.dark .fig.deb b{color:#7fd8a8}.dark .fig.cre b{color:#ffb86b}.dark .main b{color:#e6edf0}
+.dark .fig i{color:#ff7b6e}
+.dark .mode span{border:1px solid #2a3943;color:#c5d1d7}.dark .mode .on{background:#1f8a6a;border-color:#1f8a6a;color:#fff}
+.dark .form{border-bottom:1px solid #22303a}
+.dark .form label{color:#8a9ba5}.dark .in{background:#151d22;border:1px solid #2a3943;color:#5f707a}
+.dark .btn{background:#1f8a6a;color:#fff}
+.dark th{color:#8a9ba5;border-bottom:1px solid #22303a}
+.dark td{border-bottom:1px solid #1c262d}
+.dark .ret td{color:#ff7b6e}
+.dark tfoot td{border-top:2px solid #1f8a6a;border-bottom:0;background:#151d22}
+.dark .neg{color:#ff7b6e}.dark .bal{font-weight:700}
+/* 4) ألوان جريئة */
+.bold{background:#fff;color:#111827;font-family:"Cairo",sans-serif}
+.bold header{background:linear-gradient(135deg,#1e2a78,#3b2db5);color:#fff}
+.bold h3{font-weight:800}
+.bold .sel{background:#fff;color:#1e2a78;font-weight:600}.bold .hb{background:rgba(255,255,255,.14);color:#fff}
+.bold .fig{border-radius:16px;padding:12px 14px;color:#fff}
+.bold .fig small{opacity:.9}
+.bold .fig.deb{background:#12a150}.bold .fig.cre{background:#f08c00}.bold .main{background:#fff;color:#1e2a78}
+.bold .fig b{font-weight:800}
+.bold .fig i{color:#fff}
+.bold .mode span{background:#eef0fb;color:#1e2a78;font-weight:600}.bold .mode .on{background:#1e2a78;color:#fff}
+.bold .form label{color:#6b7280;font-weight:600}.bold .in{background:#f3f4f8;border:2px solid #e3e5f0;color:#9ca3af}
+.bold .btn{background:#f5c400;color:#1e2a78;font-weight:800}
+.bold th{background:#1e2a78;color:#fff;font-weight:600}
+.bold th:first-child{border-radius:0 10px 0 0}.bold th:last-child{border-radius:10px 0 0 0}
+.bold tbody tr:nth-child(even) td{background:#f5f6fc}
+.bold td{border-bottom:1px solid #eceef6}
+.bold .ret td{color:#e03131;font-weight:600}
+.bold tfoot td{background:#1e2a78;color:#fff}
+.bold .neg{color:#e03131}.bold .bal{font-weight:800}
+.note{max-width:1100px;margin:28px auto 0;padding:0 16px;color:#5b6670}
+</style>
+</head>
+<body>
+<div class="intro">
+ <h1>أشكال الكشكول</h1>
+ <p>دي معاينة بأرقام تجريبية بس، والكشكول الحقيقي بتاعك ما اتغيرش. اختار الشكل اللي يعجبك وقولّي رقمه.</p>
+ <div class="jump"><a href="#s1">1. ورقي كلاسيك</a><a href="#s2">2. حديث فاتح</a><a href="#s3">3. داكن</a><a href="#s4">4. ألوان جريئة</a></div>
+</div>
+
+<section class="opt" id="s1"><h2><span>1</span>ورقي كلاسيك</h2><p>شبه الكشكول الورق: خلفية كريمي وسطور مسطرة وخط نسخ، وهامش أحمر.</p><div class="frame m paper" data-m></div></section>
+<section class="opt" id="s2"><h2><span>2</span>حديث فاتح</h2><p>أبيض ونضيف بكروت مدورة، والرصيد في كارت أخضر غامق. قريب من الشكل الحالي بس أرتب.</p><div class="frame m modern" data-m></div></section>
+<section class="opt" id="s3"><h2><span>3</span>داكن</h2><p>خلفية غامقة مريحة للعين بالليل، المدين بالأخضر والدائن بالبرتقالي.</p><div class="frame m dark" data-m></div></section>
+<section class="opt" id="s4"><h2><span>4</span>ألوان جريئة</h2><p>هيدر أزرق بنفسجي وكروت ملونة للأرقام، وزرار الإضافة أصفر واضح.</p><div class="frame m bold" data-m></div></section>
+
+<p class="note">المرتجع في كل الأشكال بيفضل بالأحمر، وكشف الحساب PDF مش هيتغير.</p>
+
+<script>
+const rows=[
+ {d:'',t:'رصيد افتتاحي',a:'',c:'',b:'5,000',op:1},
+ {d:'02/12/2026',t:'خلاط × 3 بسعر 400 خصم عرض 10%',a:'1,080',c:'',b:'6,080'},
+ {d:'05/12/2026',t:'مكواة بخار × 5 بسعر 650',a:'3,250',c:'',b:'9,330'},
+ {d:'08/12/2026',t:'نقدية تحت الحساب',a:'',c:'4,000',b:'5,330'},
+ {d:'10/12/2026',t:'مرتجع فاتورة 120',a:'',c:'650',b:'4,680',ret:1},
+ {d:'14/12/2026',t:'غلاية كهربا × 6 بسعر 300',a:'1,800',c:'',b:'6,480'}
+];
+const html=`<header><div class="top"><h3>كشكول الحسابات</h3><div class="acc"><span class="sel">الحاج محمود — المنصورة ▾</span><span class="hb">كشف حساب PDF</span><span class="hb">الأصناف</span><span class="hb">حساب جديد</span></div></div>
+<div class="figs"><div class="fig deb"><small>إجمالي المدين</small><b>6,130</b><i></i></div><div class="fig cre"><small>إجمالي الدائن</small><b>4,650</b><i>منها مرتجعات 650</i></div><div class="fig main"><small>الرصيد الحالي (مدين)</small><b>6,480</b><i></i></div></div></header>
+<main><div class="mode"><span class="on">حركة عادية</span><span>مرتجع</span></div>
+<div class="form"><div><label>التاريخ</label><div class="in">15/12/2026</div></div><div class="w"><label>البيان</label><div class="in">مثلاً: فاتورة رقم 120</div></div><div><label>مدين</label><div class="in">0</div></div><div><label>دائن</label><div class="in">0</div></div><span class="btn">إضافة</span></div>
+<div class="tbl"><table><thead><tr><th>التاريخ</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">الرصيد</th></tr></thead><tbody>
+${rows.map(r=>`<tr class="${r.op?'op':''}${r.ret?' ret':''}"><td class="d">${r.d}</td><td>${r.t}</td><td class="n">${r.a}</td><td class="n">${r.c}</td><td class="n bal">${r.b}</td></tr>`).join('')}
+</tbody><tfoot><tr><td></td><td>الإجمالي</td><td class="n">6,130</td><td class="n">4,650</td><td class="n">6,480</td></tr></tfoot></table></div></main>`;
+document.querySelectorAll('[data-m]').forEach(el=>el.innerHTML=html);
+</script>
+</body>
+</html>
