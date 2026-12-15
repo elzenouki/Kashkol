@@ -76,6 +76,21 @@ body:not(.out) #auth{display:none}
 .chk input{width:22px;min-height:22px;height:22px;accent-color:var(--red)}
 .chk.on{border-color:var(--red);color:var(--red)}
 tr.ret td{color:var(--red)}
+dialog.full{width:min(1000px,96vw);max-width:96vw;max-height:94dvh}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vfil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:10px}
+.sheet{border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--field);overflow-x:auto}
+.sheet .co{color:var(--teal);font-weight:700;font-size:18px}
+.sheet h3{margin:0 0 4px;font-size:22px}
+.sheet .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:var(--mute);font-size:14px}
+.sheet .meta b{color:var(--ink)}
+.sheet table{margin-top:12px}
+.sheet tbody tr{cursor:default}
+.sheet tfoot tr.retsum td{border-top:0;color:var(--red)}
+.closing{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;border:1.5px solid var(--teal);border-radius:10px;font-weight:700}
+.closing b{color:var(--teal);font-size:22px;direction:ltr;unicode-bidi:isolate}
+.closing small{color:var(--mute);font-weight:500;font-size:15px}
+@media(max-width:600px){.vfil{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vfil .w{grid-column:1/-1}.sheet{padding:10px}}
 .mode{grid-column:1/-1;display:flex;gap:8px}
 .mode button{min-height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:999px;background:transparent;cursor:pointer;font-weight:500}
 .mode button.on{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -102,7 +117,7 @@ form.add.retm .pri{background:var(--red)}
    <h1>كشكول الحسابات</h1>
    <div class="acc">
     <select id="accSel" aria-label="الحساب"></select>
-    <button class="hb" id="stmtBtn" type="button" hidden>كشف حساب PDF</button>
+    <button class="hb" id="stmtBtn" type="button" hidden>كشف حساب</button>
     <button class="hb" id="accEdit" type="button">إعدادات الحساب</button>
     <button class="hb" id="accNew" type="button">حساب جديد</button>
     <button class="hb" id="itemsBtn" type="button">الأصناف</button>
@@ -193,22 +208,19 @@ form.add.retm .pri{background:var(--red)}
  </form>
 </dialog>
 
-<dialog id="sDlg">
+<dialog id="sDlg" class="full">
  <form id="sF" method="dialog" autocomplete="off">
-  <h2>كشف حساب PDF</h2>
-  <p class="note" style="margin:0" id="sAcc"></p>
-  <div class="row2">
+  <div class="vtop"><h2>كشف حساب</h2><button class="sec" type="button" id="sCancel">رجوع</button></div>
+  <div class="vfil">
    <div><label for="sFrom">من تاريخ</label><input type="date" id="sFrom"></div>
    <div><label for="sTo">إلى تاريخ</label><input type="date" id="sTo"></div>
+   <div class="w"><label for="sCo">اسم الشركة فوق الكشف (اختياري)</label><input id="sCo" placeholder="مثلاً: تاتش الزنوكي"></div>
   </div>
-  <p class="note" style="margin:0">سيب التاريخين فاضيين عشان الكشف يطلع بكل الحركات.</p>
-  <div><label for="sCo">اسم الشركة فوق الكشف (اختياري)</label><input id="sCo" placeholder="مثلاً: تاتش الزنوكي"></div>
+  <p class="note" style="margin:0">سيب التاريخين فاضيين عشان الكشف يبين كل الحركات.</p>
+  <div class="sheet" id="sView"></div>
   <p class="note" style="margin:0" id="sMsg" role="status"></p>
   <button class="sec" type="button" id="sShare" hidden>احفظ / شارك الملف</button>
-  <div class="acts">
-   <span></span>
-   <div style="display:flex;gap:10px"><button class="sec" type="button" id="sCancel">إلغاء</button><button class="pri" type="submit" id="sGo">تنزيل PDF</button></div>
-  </div>
+  <div class="acts"><span></span><button class="pri" type="submit" id="sGo">تنزيل / مشاركة PDF</button></div>
  </form>
 </dialog>
 
@@ -446,7 +458,7 @@ async function saveFile(name,blob){
  }
  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true;
 }
-$('sShare').onclick=async()=>{if(!pending)return;try{await navigator.share({files:[pending],title:pending.name});pending=null;$('sShare').hidden=true;$('sDlg').close();toast('الكشف جاهز')}catch(e){}};
+$('sShare').onclick=async()=>{if(!pending)return;try{await navigator.share({files:[pending],title:pending.name});pending=null;$('sShare').hidden=true;$('sMsg').textContent='';toast('الكشف جاهز')}catch(e){}};
 
 $('exp').onclick=async()=>{
  const a=cur();if(!a)return;
@@ -463,27 +475,46 @@ $('exp').onclick=async()=>{
 
 /* ---- كشف حساب PDF ---- */
 const dmy=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return String(s||'');const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
-$('stmtBtn').onclick=()=>{
- const a=cur();if(!a){toast('اعمل حساب الأول');return}
- $('sAcc').textContent='الحساب: '+a.name;$('sShare').hidden=true;pending=null;$('sCo').value=st.company||'';$('sMsg').textContent='';$('sGo').disabled=false;$('sDlg').showModal();
-};
-$('sCancel').onclick=()=>$('sDlg').close();
-$('sF').onsubmit=async e=>{
- e.preventDefault();const a=cur();if(!a)return;
- let from=$('sFrom').value,to=$('sTo').value;if(from&&to&&from>to){const t=from;from=to;to=t}
- const co=$('sCo').value.trim();
-  if(st.user&&co!==(st.company||'')){try{chk(await st.sb.from('ledger_settings').upsert({user_id:st.user.id,key:'company',value:co},{onConflict:'user_id,key'}));st.company=co}catch(x){}}
+function stmtData(){
+ const a=cur();let from=$('sFrom').value,to=$('sTo').value;if(from&&to&&from>to){const t=from;from=to;to=t}
  const all=accEntries();let opening=num(a.open);
  for(const x of all)if(from&&x.date<from)opening+=num(x.debit)-num(x.credit);
  let bal=opening,td=0,tc=0,trt=0;const rows=[];
  for(const x of all){if((from&&x.date<from)||(to&&x.date>to))continue;const d=num(x.debit),c=num(x.credit);bal+=d-c;td+=d;tc+=c;if(x.ret)trt+=d+c;rows.push({date:x.date,desc:x.desc,d,c,b:bal,ret:x.ret})}
  const period=from||to?('الفترة: '+(from?'من '+dmy(from)+' ':'')+(to?'إلى '+dmy(to):'')).trim():'الفترة: كل الحركات';
- $('sGo').disabled=true;$('sMsg').textContent='بجهز الكشف…';
+ return {company:$('sCo').value.trim(),acc:a.name,period,opening,rows,td,tc,tr:trt,closing:bal};
+}
+function renderStmt(){
+ if(!cur())return;const o=stmtData();let h='';
+ if(o.company)h+='<div class="co">'+esc(o.company)+'</div>';
+ h+='<h3>كشف حساب</h3><div class="meta"><span>الحساب: <b>'+esc(o.acc)+'</b></span><span>تاريخ الطباعة: '+dmy(today())+'</span></div><div class="meta"><span>'+esc(o.period)+'</span></div>';
+ h+='<table><thead><tr><th>التاريخ</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">الرصيد</th></tr></thead><tbody>';
+ h+='<tr class="open"><td></td><td>رصيد أول المدة</td><td></td><td></td><td class="n'+(o.opening<0?' neg':'')+'">'+fmt(o.opening)+'</td></tr>';
+ for(const r of o.rows)h+='<tr'+(r.ret?' class="ret"':'')+'><td class="d">'+showDate(r.date)+'</td><td>'+esc(r.desc)+'</td><td class="n">'+(r.d?fmt(r.d):'')+'</td><td class="n">'+(r.c?fmt(r.c):'')+'</td><td class="n bal'+(r.b<0?' neg':'')+'">'+fmt(r.b)+'</td></tr>';
+ if(!o.rows.length)h+='<tr><td colspan="5" class="empty">مفيش حركات في الفترة دي</td></tr>';
+ h+='</tbody><tfoot><tr><td></td><td>الإجمالي</td><td class="n">'+fmt(o.td)+'</td><td class="n">'+fmt(o.tc)+'</td><td></td></tr>';
+ if(o.tr)h+='<tr class="retsum"><td></td><td>منها مرتجعات</td><td></td><td class="n">'+fmt(o.tr)+'</td><td></td></tr>';
+ h+='</tfoot></table>';
+ const kind=o.closing>0?'مدين':o.closing<0?'دائن':'';
+ h+='<div class="closing"><span>الرصيد في آخر المدة</span><span><b>'+fmt(o.closing)+'</b>'+(kind?' <small>'+kind+'</small>':'')+'</span></div>';
+ $('sView').innerHTML=h;
+}
+$('stmtBtn').onclick=()=>{
+ const a=cur();if(!a){toast('اعمل حساب الأول');return}
+ $('sShare').hidden=true;pending=null;$('sCo').value=st.company||'';$('sMsg').textContent='';$('sGo').disabled=false;renderStmt();$('sDlg').showModal();
+};
+['sFrom','sTo','sCo'].forEach(id=>$(id).addEventListener('input',renderStmt));
+$('sCancel').onclick=()=>$('sDlg').close();
+$('sF').onsubmit=async e=>{
+ e.preventDefault();const a=cur();if(!a)return;
+ const o=stmtData(),co=o.company;
+ if(st.user&&co!==(st.company||'')){try{chk(await st.sb.from('ledger_settings').upsert({user_id:st.user.id,key:'company',value:co},{onConflict:'user_id,key'}));st.company=co}catch(x){}}
+ $('sGo').disabled=true;$('sShare').hidden=true;pending=null;$('sMsg').textContent='بجهز الكشف…';
  try{
-  const blob=await buildPdf({company:co,acc:a.name,period,opening,rows,td,tc,tr:trt,closing:bal});
+  const blob=await buildPdf(o);
   const safe=String(a.name).replace(/[\\/:*?"<>|]/g,'-').slice(0,60)||'حساب';
   $('sMsg').textContent='';
-  if(await saveFile('كشف حساب - '+safe+' - '+today()+'.pdf',blob)){$('sDlg').close();toast('الكشف جاهز')}
+  if(await saveFile('كشف حساب - '+safe+' - '+today()+'.pdf',blob))toast('الكشف جاهز');
  }catch(err){if(err&&err.code==='needs_tap'){$('sMsg').textContent='الكشف جاهز. اضغط الزرار ده عشان تحفظه أو تبعته.';$('sShare').hidden=false}else $('sMsg').textContent='ما قدرتش أجهز الكشف. جرب تاني.'}
  finally{$('sGo').disabled=false}
 };
