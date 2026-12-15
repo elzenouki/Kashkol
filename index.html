@@ -6,16 +6,17 @@
 <title>كشكول الحسابات</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="الكشكول">
-<meta name="theme-color" content="#0b5d63">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5b6670,#9aa9ae);--teal:light-dark(#0b5d63,#1a8a92);--band:light-dark(#0b5d63,#0a3f43);--rule:light-dark(#dde3e6,#24343a);--soft:light-dark(#f2f6f7,#14201f);--red:light-dark(#b42318,#ff7b6e);--field:light-dark(#fff,#101b1d)}
+/* الشكل 2: حديث فاتح */
+:root{color-scheme:light;--page:#f6f8fa;--bg:#ffffff;--ink:#14161a;--mute:#5b6670;--teal:#0b5d63;--band:#0b5d63;--rule:#e3e8ec;--soft:#f2f6f7;--red:#b42318;--field:#f8fafb;--card:#ffffff;--shadow:0 2px 8px rgba(16,24,40,.05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
@@ -108,6 +109,33 @@ form.add.retm .pri{background:var(--red)}
 @media(max-width:760px){form.add.retm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add .w{grid-column:1/-1}form.add .pri{grid-column:1/-1}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fig.main{grid-column:1/-1}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+/* حديث فاتح: كروت بيضا مدورة */
+body{background:var(--page)}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--rule)}
+h1{color:var(--teal)}
+.acc select{background:var(--soft);border:1px solid var(--rule)}
+.hb{border:1px solid var(--rule);color:var(--teal);background:#fff}
+.figs{gap:14px}
+.fig{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fig small{color:var(--mute);opacity:1}.fig em{color:var(--mute);opacity:1}
+.fig.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.fig.main small,.fig.main em{color:#cfe7e8}
+.fig .rt{color:var(--red)}
+form.add{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:14px;box-shadow:var(--shadow)}
+.mode button{background:#fff}
+input:focus,select:focus{background:#fff}
+table{border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+th{background:var(--page)}
+td{border-bottom-color:#eef1f3}
+tbody tr:last-child td{border-bottom:0}
+tr.ret td{background:#fff5f4}
+tfoot td{border-top:1px solid var(--rule)}
+.sheet{background:var(--page)}
+.sheet table{box-shadow:none}
+.closing{background:#fff}
+#auth{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px;box-shadow:var(--shadow);width:min(420px,calc(100% - 32px))}
+dialog{background:#fff}
+.ilist{background:#fff}
 </style>
 </head>
 <body class="out">
