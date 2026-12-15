@@ -71,11 +71,18 @@ dialog h2{margin:0;font-size:22px}
 .tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 body.out main,body.out .acc,body.out .figs{display:none}
 body:not(.out) #auth{display:none}
-.itemrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.2fr) 110px 110px auto minmax(0,1.6fr);gap:10px;align-items:end}
+.itemrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.2fr) 110px 110px minmax(0,1.6fr);gap:10px;align-items:end}
 .chk{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;cursor:pointer;color:var(--ink);font-size:16px;white-space:nowrap}
 .chk input{width:22px;min-height:22px;height:22px;accent-color:var(--red)}
 .chk.on{border-color:var(--red);color:var(--red)}
 tr.ret td{color:var(--red)}
+.mode{grid-column:1/-1;display:flex;gap:8px}
+.mode button{min-height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:999px;background:transparent;cursor:pointer;font-weight:500}
+.mode button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.mode button.on.r{background:var(--red);border-color:var(--red)}
+form.add.retm .itemrow,form.add.retm .debw{display:none}
+form.add.retm{grid-template-columns:140px minmax(0,2.4fr) minmax(0,1fr) auto}
+form.add.retm .pri{background:var(--red)}
 .fig .rt{display:block;font-size:14px;color:#ffb4ab;min-height:1.4em}
 .itemrow .hint{color:var(--mute);font-size:14px;padding-bottom:12px;font-variant-numeric:tabular-nums}
 .ilist{max-height:46vh;overflow:auto;border:1px solid var(--rule);border-radius:10px}
@@ -83,7 +90,7 @@ tr.ret td{color:var(--red)}
 .ilist div:last-child{border-bottom:0}.ilist div.on{background:var(--soft)}
 .ilist b{font-variant-numeric:tabular-nums;direction:ltr}
 @media(max-width:760px){.itemrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.itemrow>div:first-child{grid-column:1/-1}.itemrow .hint{grid-column:1/-1;padding:0}}
-@media(max-width:760px){form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add .w{grid-column:1/-1}form.add .pri{grid-column:1/-1}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fig.main{grid-column:1/-1}}
+@media(max-width:760px){form.add.retm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add .w{grid-column:1/-1}form.add .pri{grid-column:1/-1}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fig.main{grid-column:1/-1}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -124,17 +131,17 @@ tr.ret td{color:var(--red)}
 <main class="wrap">
  <div id="msg" class="warn" hidden></div>
  <form class="add" id="addF" autocomplete="off">
+  <div class="mode"><button type="button" class="on" id="mNorm">حركة عادية</button><button type="button" class="r" id="mRet">مرتجع</button></div>
   <div class="itemrow">
    <div><label for="fItem">الصنف (اختياري)</label><select class="f" id="fItem"><option value="">من غير صنف</option></select></div>
    <div><label for="fQty">العدد</label><input class="num" id="fQty" inputmode="decimal" placeholder="0"></div>
    <div><label for="fDisc">خصم عرض %</label><input class="num" id="fDisc" inputmode="decimal" placeholder="0"></div>
-   <label class="chk" id="fRetL"><input type="checkbox" id="fRet"> مرتجع</label>
    <div class="hint" id="fHint">اختار صنف واكتب العدد، والمبلغ هيتحسب لوحده.</div>
   </div>
   <div><label for="fDate">التاريخ</label><input type="date" id="fDate" required></div>
-  <div class="w"><label for="fDesc">البيان</label><input id="fDesc" placeholder="مثلاً: فاتورة رقم 120" required></div>
-  <div><label for="fDeb">مدين</label><input class="num" id="fDeb" inputmode="decimal" placeholder="0"></div>
-  <div><label for="fCre">دائن</label><input class="num" id="fCre" inputmode="decimal" placeholder="0"></div>
+  <div class="w"><label for="fDesc" id="fDescL">البيان</label><input id="fDesc" placeholder="مثلاً: فاتورة رقم 120"></div>
+  <div class="debw"><label for="fDeb">مدين</label><input class="num" id="fDeb" inputmode="decimal" placeholder="0"></div>
+  <div><label for="fCre" id="fCreL">دائن</label><input class="num" id="fCre" inputmode="decimal" placeholder="0"></div>
   <button class="pri" type="submit">إضافة</button>
  </form>
 
@@ -305,19 +312,26 @@ function renderItems(){
  calcItem();
 }
 function calcItem(){
- const ret=$('fRet').checked;$('fRetL').classList.toggle('on',ret);
  const it=st.items.find(i=>i.id===$('fItem').value),q=num($('fQty').value),dc=Math.min(100,Math.max(0,num($('fDisc').value)));
- const into=ret?$('fCre'):$('fDeb'),other=ret?$('fDeb'):$('fCre');
- if(other.value===autoAmt&&autoAmt){other.value='';into.value=autoAmt}
- if(!it){$('fHint').textContent=ret?'المرتجع بيتسجل في الدائن ويظهر بالأحمر.':'اختار صنف واكتب العدد، والمبلغ هيتحسب لوحده.';return}
+ if(!it){$('fHint').textContent='اختار صنف واكتب العدد، والمبلغ هيتحسب لوحده.';return}
  const amt=Math.round(it.price*(q||0)*(1-dc/100)*100)/100;
- $('fHint').textContent=q?(fmt(q)+' × '+fmt(it.price)+(dc?' − خصم '+fmt(dc)+'%':'')+' = '+fmt(amt)+(ret?' (مرتجع في الدائن)':'')):'سعر الوحدة '+fmt(it.price)+'. اكتب العدد.';
+ $('fHint').textContent=q?(fmt(q)+' × '+fmt(it.price)+(dc?' − خصم '+fmt(dc)+'%':'')+' = '+fmt(amt)):'سعر الوحدة '+fmt(it.price)+'. اكتب العدد.';
  if(!q)return;
- const desc=(ret?'مرتجع: ':'')+it.name+' × '+fmt(q)+' بسعر '+fmt(it.price)+(dc?' خصم عرض '+fmt(dc)+'%':'');
+ const desc=it.name+' × '+fmt(q)+' بسعر '+fmt(it.price)+(dc?' خصم عرض '+fmt(dc)+'%':'');
  if(!$('fDesc').value.trim()||$('fDesc').value===autoDesc){$('fDesc').value=desc;autoDesc=desc}
- if((!into.value.trim()||into.value===autoAmt)&&(!num(other.value)||other.value===autoAmt)){into.value=String(amt);autoAmt=String(amt);if(other.value===autoAmt)other.value=''}
+ if((!$('fDeb').value.trim()||$('fDeb').value===autoAmt)&&!num($('fCre').value)){$('fDeb').value=String(amt);autoAmt=String(amt)}
 }
-$('fDisc').oninput=calcItem;$('fRet').onchange=calcItem;
+let retMode=false;
+function setRet(on){
+ retMode=on;$('addF').classList.toggle('retm',on);$('mRet').classList.toggle('on',on);$('mNorm').classList.toggle('on',!on);
+ $('fCreL').textContent=on?'قيمة المرتجع':'دائن';$('fDescL').textContent=on?'البيان (اختياري)':'البيان';
+ $('fDesc').placeholder=on?'مثلاً: مرتجع فاتورة 120':'مثلاً: فاتورة رقم 120';
+ $('addF').querySelector('.pri').textContent=on?'تسجيل المرتجع':'إضافة';
+ if(on){$('fDeb').value='';$('fItem').value='';$('fQty').value='';$('fDisc').value='';if($('fDesc').value===autoDesc)$('fDesc').value='';autoDesc=autoAmt='';calcItem();$('fCre').focus()}
+}
+$('mNorm').onclick=()=>setRet(false);$('mRet').onclick=()=>setRet(true);
+$('fDisc').oninput=calcItem;
+
 $('fItem').onchange=calcItem;$('fQty').oninput=calcItem;
 function itemForm(i){
  st.itemEditId=i?i.id:null;$('iName').value=i?i.name:'';$('iPrice').value=i?i.price:'';
@@ -346,15 +360,16 @@ $('addF').onsubmit=async e=>{
  if(!st.user){fail({code:'auth'});return}
  if(!st.loadedA){toast('استنى ثانية لحد ما البيانات تحمل');return}
  if(busy)return;
- const d=num($('fDeb').value),c=num($('fCre').value),desc=$('fDesc').value.trim(),date=$('fDate').value||today();
+ const ret=retMode,d=ret?0:num($('fDeb').value),c=num($('fCre').value),desc=$('fDesc').value.trim()||(ret?'مرتجع':''),date=$('fDate').value||today();
  if(!desc){$('fDesc').focus();return}
+ if(ret&&!c){toast('اكتب قيمة المرتجع');$('fCre').focus();return}
  if(!d&&!c){toast('اكتب مبلغ في المدين أو الدائن');$('fDeb').focus();return}
  busy=true;$('state').textContent='بحفظ…';
  try{
   const acc=await ensureAcc();
-  const r=chk(await st.sb.from('ledger_entries').insert({account_id:Number(acc),entry_date:okDate(date),description:desc,debit:n2(d),credit:n2(c),is_return:$('fRet').checked}).select().single());
+  const r=chk(await st.sb.from('ledger_entries').insert({account_id:Number(acc),entry_date:okDate(date),description:desc,debit:n2(d),credit:n2(c),is_return:ret}).select().single());
   st.ents.push(mapE(r));render();
-  $('fDesc').value='';$('fDeb').value='';$('fCre').value='';$('fQty').value='';$('fDisc').value='';$('fRet').checked=false;autoDesc=autoAmt='';calcItem();$('fDesc').focus();toast('اتسجلت');$('state').textContent='محفوظ على Supabase بتاعك';
+  $('fDesc').value='';$('fDeb').value='';$('fCre').value='';$('fQty').value='';$('fDisc').value='';autoDesc=autoAmt='';calcItem();(ret?$('fCre'):$('fDesc')).focus();toast(ret?'اتسجل المرتجع':'اتسجلت');$('state').textContent='محفوظ على Supabase بتاعك';
  }catch(err){fail(err)}finally{busy=false}
 };
 
