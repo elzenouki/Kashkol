@@ -71,6 +71,13 @@ dialog h2{margin:0;font-size:22px}
 .tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 body.out main,body.out .acc,body.out .figs{display:none}
 body:not(.out) #auth{display:none}
+.itemrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.4fr) 120px minmax(0,1.6fr);gap:10px;align-items:end}
+.itemrow .hint{color:var(--mute);font-size:14px;padding-bottom:12px;font-variant-numeric:tabular-nums}
+.ilist{max-height:46vh;overflow:auto;border:1px solid var(--rule);border-radius:10px}
+.ilist div{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid var(--rule);cursor:pointer}
+.ilist div:last-child{border-bottom:0}.ilist div.on{background:var(--soft)}
+.ilist b{font-variant-numeric:tabular-nums;direction:ltr}
+@media(max-width:760px){.itemrow{grid-template-columns:minmax(0,1fr) 110px}.itemrow .hint{grid-column:1/-1;padding:0}}
 @media(max-width:760px){form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add .w{grid-column:1/-1}form.add .pri{grid-column:1/-1}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fig.main{grid-column:1/-1}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -86,6 +93,7 @@ body:not(.out) #auth{display:none}
     <button class="hb" id="stmtBtn" type="button" hidden>كشف حساب PDF</button>
     <button class="hb" id="accEdit" type="button">إعدادات الحساب</button>
     <button class="hb" id="accNew" type="button">حساب جديد</button>
+    <button class="hb" id="itemsBtn" type="button">الأصناف</button>
     <button class="hb" id="logout" type="button">خروج</button>
    </div>
   </div>
@@ -111,6 +119,11 @@ body:not(.out) #auth{display:none}
 <main class="wrap">
  <div id="msg" class="warn" hidden></div>
  <form class="add" id="addF" autocomplete="off">
+  <div class="itemrow">
+   <div><label for="fItem">الصنف (اختياري)</label><select class="f" id="fItem"><option value="">من غير صنف</option></select></div>
+   <div><label for="fQty">العدد</label><input class="num" id="fQty" inputmode="decimal" placeholder="0"></div>
+   <div class="hint" id="fHint">اختار صنف واكتب العدد، والمبلغ هيتحسب لوحده في المدين.</div>
+  </div>
   <div><label for="fDate">التاريخ</label><input type="date" id="fDate" required></div>
   <div class="w"><label for="fDesc">البيان</label><input id="fDesc" placeholder="مثلاً: فاتورة رقم 120" required></div>
   <div><label for="fDeb">مدين</label><input class="num" id="fDeb" inputmode="decimal" placeholder="0"></div>
@@ -184,13 +197,29 @@ body:not(.out) #auth{display:none}
  </form>
 </dialog>
 
+<dialog id="iDlg">
+ <form id="iF" method="dialog" autocomplete="off">
+  <h2>الأصناف وأسعارها</h2>
+  <div class="ilist" id="iList"></div>
+  <div class="row2">
+   <div><label for="iName">اسم الصنف</label><input id="iName" placeholder="مثلاً: خلاط 2 لتر" required></div>
+   <div><label for="iPrice">السعر</label><input class="num" id="iPrice" inputmode="decimal" placeholder="0" required></div>
+  </div>
+  <p class="note" style="margin:0">اضغط على أي صنف من القايمة عشان تعدل سعره أو تمسحه.</p>
+  <div class="acts">
+   <button class="del" id="iDel" type="button" hidden>حذف الصنف</button>
+   <div style="display:flex;gap:10px;margin-inline-start:auto"><button class="sec" type="button" id="iClose">قفل</button><button class="pri" type="submit" id="iSave">إضافة صنف</button></div>
+  </div>
+ </form>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 <script src="supabase.js"></script>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const st={sb:null,user:null,accs:[],ents:[],cur:null,editId:null,accEditId:null,loadedA:false,loadedE:false,dl:null,company:''};
+const st={sb:null,user:null,items:[],itemEditId:null,accs:[],ents:[],cur:null,editId:null,accEditId:null,loadedA:false,loadedE:false,dl:null,company:''};
 const fmt=n=>{const v=Math.round(n*100)/100;return v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})};
 const num=s=>{s=String(s||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,m=>m==='٫'?'.':'').replace(/\s/g,'');const v=parseFloat(s);return isFinite(v)?v:0};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -245,8 +274,8 @@ let busy=false;
 async function load(){
  $('state').textContent='بحمّل…';
  try{
-  const [a,e,s]=await Promise.all([all('ledger_accounts',['id']),all('ledger_entries',['entry_date','id']),st.sb.from('ledger_settings').select('value').eq('key','company').maybeSingle().then(chk)]);
-  st.accs=a.map(mapA);st.ents=e.map(mapE);st.company=s&&s.value||'';
+  const [a,e,s,it]=await Promise.all([all('ledger_accounts',['id']),all('ledger_entries',['entry_date','id']),st.sb.from('ledger_settings').select('value').eq('key','company').maybeSingle().then(chk),all('ledger_items',['name','id']).catch(()=>[])]);
+  st.accs=a.map(mapA);st.ents=e.map(mapE);st.company=s&&s.value||'';st.items=it.map(mapI);renderItems();
   st.loadedA=st.loadedE=true;warn('');$('state').textContent='محفوظ على Supabase بتاعك';renderAccs();render();
  }catch(err){st.loadedE=true;render();$('state').textContent='';fail(err,true)}
 }
@@ -255,6 +284,50 @@ async function ensureAcc(){
  const a=mapA(chk(await st.sb.from('ledger_accounts').insert({name:'الحساب الرئيسي',opening:0}).select().single()));
  st.accs.push(a);st.cur=a.id;renderAccs();return a.id;
 }
+/* ---- الأصناف ---- */
+const mapI=r=>({id:String(r.id),name:r.name||'',price:Number(r.price)||0});
+let autoDesc='',autoAmt='';
+function renderItems(){
+ const sel=$('fItem'),keep=sel.value;
+ st.items.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ sel.innerHTML='<option value="">من غير صنف</option>'+st.items.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+' ('+fmt(i.price)+')</option>').join('');
+ if(st.items.find(i=>i.id===keep))sel.value=keep;
+ $('iList').innerHTML=st.items.length?st.items.map(i=>'<div data-id="'+esc(i.id)+'"'+(i.id===st.itemEditId?' class="on"':'')+'><span>'+esc(i.name)+'</span><b>'+fmt(i.price)+'</b></div>').join(''):'<div style="cursor:default;color:var(--mute)">لسه مفيش أصناف. اكتب أول صنف وسعره تحت.</div>';
+ calcItem();
+}
+function calcItem(){
+ const it=st.items.find(i=>i.id===$('fItem').value),q=num($('fQty').value);
+ if(!it){$('fHint').textContent='اختار صنف واكتب العدد، والمبلغ هيتحسب لوحده في المدين.';return}
+ const amt=Math.round(it.price*(q||0)*100)/100;
+ $('fHint').textContent=q?(fmt(q)+' × '+fmt(it.price)+' = '+fmt(amt)):'سعر الوحدة '+fmt(it.price)+'. اكتب العدد.';
+ if(!q)return;
+ const desc=it.name+' × '+fmt(q)+' بسعر '+fmt(it.price);
+ if(!$('fDesc').value.trim()||$('fDesc').value===autoDesc){$('fDesc').value=desc;autoDesc=desc}
+ if(!$('fDeb').value.trim()||$('fDeb').value===autoAmt){if(!num($('fCre').value)){$('fDeb').value=String(amt);autoAmt=String(amt)}}
+}
+$('fItem').onchange=calcItem;$('fQty').oninput=calcItem;
+function itemForm(i){
+ st.itemEditId=i?i.id:null;$('iName').value=i?i.name:'';$('iPrice').value=i?i.price:'';
+ $('iSave').textContent=i?'حفظ التعديل':'إضافة صنف';$('iDel').hidden=!i;$('iDel').classList.remove('sure');$('iDel').textContent='حذف الصنف';renderItems();
+}
+$('itemsBtn').onclick=()=>{if(!st.user){fail({code:'auth'});return}itemForm(null);$('iDlg').showModal()};
+$('iClose').onclick=()=>$('iDlg').close();
+$('iList').onclick=e=>{const d=e.target.closest('div[data-id]');if(!d)return;const i=st.items.find(x=>x.id===d.dataset.id);if(i){itemForm(i);$('iPrice').focus()}};
+$('iF').onsubmit=async e=>{
+ e.preventDefault();const name=$('iName').value.trim(),price=n2(num($('iPrice').value));if(!name||busy)return;busy=true;
+ try{
+  if(st.itemEditId){const r=mapI(chk(await st.sb.from('ledger_items').update({name,price}).eq('id',Number(st.itemEditId)).select().single()));const k=st.items.findIndex(x=>x.id===r.id);if(k>=0)st.items[k]=r;toast('اتعدل الصنف')}
+  else{st.items.push(mapI(chk(await st.sb.from('ledger_items').insert({name,price}).select().single())));toast('اتضاف الصنف')}
+  itemForm(null);$('iName').focus();
+ }catch(err){toast('ما اتحفظش الصنف. جرب تاني.')}finally{busy=false}
+};
+$('iDel').onclick=async()=>{
+ const b=$('iDel'),id=st.itemEditId;if(!id)return;
+ if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='اضغط تاني للتأكيد';return}
+ if(busy)return;busy=true;
+ try{chk(await st.sb.from('ledger_items').delete().eq('id',Number(id)));st.items=st.items.filter(x=>x.id!==id);itemForm(null);toast('اتمسح الصنف')}catch(err){toast('ما اتمسحش. جرب تاني.')}finally{busy=false}
+};
+
 $('addF').onsubmit=async e=>{
  e.preventDefault();
  if(!st.user){fail({code:'auth'});return}
@@ -268,7 +341,7 @@ $('addF').onsubmit=async e=>{
   const acc=await ensureAcc();
   const r=chk(await st.sb.from('ledger_entries').insert({account_id:Number(acc),entry_date:okDate(date),description:desc,debit:n2(d),credit:n2(c)}).select().single());
   st.ents.push(mapE(r));render();
-  $('fDesc').value='';$('fDeb').value='';$('fCre').value='';$('fDesc').focus();toast('اتسجلت');$('state').textContent='محفوظ على Supabase بتاعك';
+  $('fDesc').value='';$('fDeb').value='';$('fCre').value='';$('fQty').value='';autoDesc=autoAmt='';calcItem();$('fDesc').focus();toast('اتسجلت');$('state').textContent='محفوظ على Supabase بتاعك';
  }catch(err){fail(err)}finally{busy=false}
 };
 
@@ -466,7 +539,7 @@ $('logout').onclick=async()=>{try{await st.sb.auth.signOut()}catch(e){}};
 let started=null;
 async function onSession(s){
  const u=s&&s.user||null;
- if(!u){st.user=null;started=null;st.accs=[];st.ents=[];st.loadedA=st.loadedE=false;document.body.classList.add('out');renderAccs();render();return}
+ if(!u){st.user=null;started=null;st.accs=[];st.ents=[];st.items=[];renderItems();st.loadedA=st.loadedE=false;document.body.classList.add('out');renderAccs();render();return}
  if(started===u.id)return;started=u.id;st.user=u;
  const {data:ok,error}=await st.sb.rpc('ledger_register');
  if(error||!ok){started=null;st.user=null;document.body.classList.add('out');amsg(error?authErr(error):'الكشكول ده مقفول على صاحبه بس، والحساب ده مش صاحبه.');await st.sb.auth.signOut();return}
