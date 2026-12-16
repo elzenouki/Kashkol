@@ -226,7 +226,7 @@ ${rows.map(r=>`<tr class="${r.op?'op':''}${r.ret?' ret':''}"><td class="d">${r.d
 </tbody><tfoot><tr><td></td><td>الإجمالي</td><td class="n">6,130</td><td class="n">4,650</td><td class="n">6,480</td></tr></tfoot></table></div></main>`;
 document.querySelectorAll('[data-m]').forEach(el=>el.innerHTML=html);
 const sh=new URLSearchParams(location.search).get('sheet');
-if(sh){document.body.classList.add('sheet');document.getElementById('grid').setAttribute('aria-hidden','true');const n=+sh;document.querySelectorAll('.opt').forEach((s,i)=>{if(i>=(n-1)*6&&i<n*6)s.classList.add('on')})}
+if(sh){document.body.classList.add('sheet');document.getElementById('grid').setAttribute('aria-hidden','true');const n=+sh;document.querySelectorAll('.opt').forEach((s,i)=>{if(sh==='all'||(i>=(n-1)*6&&i<n*6))s.classList.add('on')})}
 </script>
 </body>
 </html>
