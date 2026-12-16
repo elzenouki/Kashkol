@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="الكشكول">
 <meta name="theme-color" content="#13254a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<link rel="icon" href="icons/icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -131,6 +131,9 @@ input:focus,select:focus{background:#fff}
 table{border-collapse:collapse;background:#fff;border:1px solid var(--rule)}
 th{background:var(--teal);color:#fff;font-weight:600;border:1px solid var(--teal)}
 td{border:1px solid var(--rule)}
+tr.alt td{background:#f5f6f9}
+tr.mon td{background:var(--soft);color:var(--teal);font-weight:700;font-size:13px;padding:5px 12px;border-right:3px solid var(--gold);cursor:default}
+tbody tr.mon{cursor:default}
 tr.ret td{color:var(--red);background:#fff4f3}
 .qty{color:#13254a;background:#f3e6bf;font-weight:700;padding:1px 7px;border-radius:4px;box-shadow:inset 0 0 0 1px #e2cd8f}
 tr.ret .qty{color:inherit;background:none;box-shadow:none;padding:0}
@@ -287,6 +290,9 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const QTY_RE=/^([\d,.]+)(?= (?:قطعه )?\S.* سعر [\d,.]+)/;
 const descHtml=s=>{s=String(s||'');const m=s.match(QTY_RE);return m?'<b class="qty">'+esc(m[1])+'</b>'+esc(s.slice(m[1].length)):esc(s)};
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const monKey=s=>/^\d{4}-\d{2}/.test(s||'')?String(s).slice(0,7):'';
+const monRow=k=>'<tr class="mon"><td colspan="5">'+MONTHS[Number(k.slice(5,7))-1]+' '+k.slice(0,4)+'</td></tr>';
 const showDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return esc(s);const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
 const warn=t=>{const m=$('msg');m.hidden=!t;m.textContent=t||''};
@@ -304,12 +310,14 @@ function renderAccs(){
 }
 function render(){
  const a=cur(),open=num(a?.open);const list=accEntries();const q=$('q').value.trim();
- let bal=open,td=0,tc=0,tr=0,html='';
+ let bal=open,td=0,tc=0,tr=0,html='',lastM='',k=0;
  if(open)html+='<tr class="open"><td class="d"></td><td>رصيد افتتاحي</td><td class="n"></td><td class="n"></td><td class="n bal'+(open<0?' neg':'')+'">'+fmt(open)+'</td></tr>';
  for(const e of list){
   const d=num(e.debit),c=num(e.credit);bal+=d-c;td+=d;tc+=c;if(e.ret)tr+=d+c;
   if(q&&!String(e.desc||'').includes(q))continue;
-  html+='<tr data-id="'+esc(e.id)+'"'+(e.ret?' class="ret"':'')+'><td class="d">'+showDate(e.date)+'</td><td>'+descHtml(e.desc)+'</td><td class="n">'+(d?fmt(d):'')+'</td><td class="n">'+(c?fmt(c):'')+'</td><td class="n bal'+(bal<0?' neg':'')+'">'+fmt(bal)+'</td></tr>';
+  const mk=monKey(e.date);if(mk&&mk!==lastM){html+=monRow(mk);lastM=mk}
+  const cls=[e.ret?'ret':'',(k++%2)?'alt':''].filter(Boolean).join(' ');
+  html+='<tr data-id="'+esc(e.id)+'"'+(cls?' class="'+cls+'"':'')+'><td class="d">'+showDate(e.date)+'</td><td>'+descHtml(e.desc)+'</td><td class="n">'+(d?fmt(d):'')+'</td><td class="n">'+(c?fmt(c):'')+'</td><td class="n bal'+(bal<0?' neg':'')+'">'+fmt(bal)+'</td></tr>';
  }
  if(!list.length&&!open)html='<tr><td colspan="5" class="empty">'+(st.loadedE?'لسه مفيش حركات في الحساب ده. ابدأ بأول سطر من فوق.':'جاري التحميل…')+'</td></tr>';
  $('rows').innerHTML=html;
@@ -528,7 +536,7 @@ function renderStmt(){
  h+='<h3>كشف حساب</h3><div class="meta"><span>الحساب: <b>'+esc(o.acc)+'</b></span><span>تاريخ الطباعة: '+dmy(today())+'</span></div><div class="meta"><span>'+esc(o.period)+'</span></div>';
  h+='<table><thead><tr><th>التاريخ</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">الرصيد</th></tr></thead><tbody>';
  h+='<tr class="open"><td></td><td>رصيد أول المدة</td><td></td><td></td><td class="n'+(o.opening<0?' neg':'')+'">'+fmt(o.opening)+'</td></tr>';
- for(const r of o.rows)h+='<tr'+(r.ret?' class="ret"':'')+'><td class="d">'+showDate(r.date)+'</td><td>'+descHtml(r.desc)+'</td><td class="n">'+(r.d?fmt(r.d):'')+'</td><td class="n">'+(r.c?fmt(r.c):'')+'</td><td class="n bal'+(r.b<0?' neg':'')+'">'+fmt(r.b)+'</td></tr>';
+ let lastM='',k=0;for(const r of o.rows){const mk=monKey(r.date);if(mk&&mk!==lastM){h+=monRow(mk);lastM=mk}const cls=[r.ret?'ret':'',(k++%2)?'alt':''].filter(Boolean).join(' ');h+='<tr'+(cls?' class="'+cls+'"':'')+'><td class="d">'+showDate(r.date)+'</td><td>'+descHtml(r.desc)+'</td><td class="n">'+(r.d?fmt(r.d):'')+'</td><td class="n">'+(r.c?fmt(r.c):'')+'</td><td class="n bal'+(r.b<0?' neg':'')+'">'+fmt(r.b)+'</td></tr>'}
  if(!o.rows.length)h+='<tr><td colspan="5" class="empty">مفيش حركات في الفترة دي</td></tr>';
  h+='</tbody><tfoot><tr><td></td><td>الإجمالي</td><td class="n">'+fmt(o.td)+'</td><td class="n">'+fmt(o.tc)+'</td><td></td></tr>';
  if(o.tr)h+='<tr class="retsum"><td></td><td>منها مرتجعات</td><td></td><td class="n">'+fmt(o.tr)+'</td><td></td></tr>';
