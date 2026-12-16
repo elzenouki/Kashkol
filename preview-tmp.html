@@ -288,7 +288,7 @@ function q(t){const a={select(){return a},order(){return a},eq(){return a},upser
 window.supabase={createClient(){return{from:q,rpc:async()=>({data:true,error:null}),auth:{onAuthStateChange(){},getSession:async()=>({data:{session:{user:{id:'u1',email:'x'}}}}),signOut:async()=>{}}}}};
 const _cv=[];const _ce=document.createElement.bind(document);document.createElement=(n,o)=>{const e=_ce(n,o);if(String(n).toLowerCase()==='canvas')_cv.push(e);return e};
 window.__pdfShot=async()=>{const o=stmtData();await buildPdf(o);const c=_cv[_cv.length-1];const i=new Image();i.src=c.toDataURL();i.id='pdfimg';i.style.cssText='width:100%;border:1px solid #999';document.body.innerHTML='';document.body.appendChild(i)};
-if(location.search.includes('pdf'))setTimeout(()=>window.__pdfShot(),1500);
+if(location.search.includes('pdf'))setTimeout(()=>window.__pdfShot().catch(e=>{document.body.innerHTML='<h1 id=err>ERR '+String(e&&e.stack||e)+'</h1>'}),2500);
 </script>
 <script>
 {
