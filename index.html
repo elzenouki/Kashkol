@@ -180,7 +180,7 @@ dialog{background:#fff;border-top:4px solid var(--gold)}
   <div class="mode"><button type="button" class="on" id="mNorm">حركة عادية</button><button type="button" class="r" id="mRet">مرتجع</button></div>
   <div class="itemrow">
    <div><label for="fItem">الصنف (اختياري)</label><select class="f" id="fItem"><option value="">من غير صنف</option></select></div>
-   <div><label for="fQty">العدد</label><input class="num" id="fQty" inputmode="decimal" placeholder="0"></div>
+   <div><label for="fQty">العدد (قطعه)</label><input class="num" id="fQty" inputmode="decimal" placeholder="0"></div>
    <div><label for="fDisc">خصم عرض %</label><input class="num" id="fDisc" inputmode="decimal" placeholder="0"></div>
    <div class="hint" id="fHint">اختار صنف واكتب العدد، والمبلغ هيتحسب لوحده.</div>
   </div>
@@ -263,6 +263,7 @@ dialog{background:#fff;border-top:4px solid var(--gold)}
    <div><label for="iName">اسم الصنف</label><input id="iName" placeholder="مثلاً: خلاط 2 لتر" required></div>
    <div><label for="iPrice">السعر</label><input class="num" id="iPrice" inputmode="decimal" placeholder="0" required></div>
   </div>
+  <div><label for="iCart">عدد القطع في الكرتونة (اختياري)</label><input class="num" id="iCart" inputmode="numeric" placeholder="مثلاً: 4"></div>
   <p class="note" style="margin:0">اضغط على أي صنف من القايمة عشان تعدل سعره أو تمسحه.</p>
   <div class="acts">
    <button class="del" id="iDel" type="button" hidden>حذف الصنف</button>
@@ -344,23 +345,25 @@ async function ensureAcc(){
  st.accs.push(a);st.cur=a.id;renderAccs();return a.id;
 }
 /* ---- الأصناف ---- */
-const mapI=r=>({id:String(r.id),name:r.name||'',price:Number(r.price)||0});
+const mapI=r=>({id:String(r.id),name:r.name||'',price:Number(r.price)||0,cart:Number(r.per_carton)||0});
+function cartTxt(q,c){if(!c||!q)return '';const k=Math.floor(q/c),r=Math.round((q-k*c)*100)/100;return k&&r?fmt(k)+' كرتونه + '+fmt(r)+' قطعه':k?fmt(k)+' كرتونه':''}
 let autoDesc='',autoAmt='';
 function renderItems(){
  const sel=$('fItem'),keep=sel.value;
  st.items.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
  sel.innerHTML='<option value="">من غير صنف</option>'+st.items.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+' ('+fmt(i.price)+')</option>').join('');
  if(st.items.find(i=>i.id===keep))sel.value=keep;
- $('iList').innerHTML=st.items.length?st.items.map(i=>'<div data-id="'+esc(i.id)+'"'+(i.id===st.itemEditId?' class="on"':'')+'><span>'+esc(i.name)+'</span><b>'+fmt(i.price)+'</b></div>').join(''):'<div style="cursor:default;color:var(--mute)">لسه مفيش أصناف. اكتب أول صنف وسعره تحت.</div>';
+ $('iList').innerHTML=st.items.length?st.items.map(i=>'<div data-id="'+esc(i.id)+'"'+(i.id===st.itemEditId?' class="on"':'')+'><span>'+esc(i.name)+(i.cart?' <small class="note">('+fmt(i.cart)+' في الكرتونة)</small>':'')+'</span><b>'+fmt(i.price)+'</b></div>').join(''):'<div style="cursor:default;color:var(--mute)">لسه مفيش أصناف. اكتب أول صنف وسعره تحت.</div>';
  calcItem();
 }
 function calcItem(){
  const it=st.items.find(i=>i.id===$('fItem').value),q=num($('fQty').value),dc=Math.min(100,Math.max(0,num($('fDisc').value)));
  if(!it){$('fHint').textContent='اختار صنف واكتب العدد، والمبلغ هيتحسب لوحده.';return}
  const amt=Math.round(it.price*(q||0)*(1-dc/100)*100)/100;
- $('fHint').textContent=q?(fmt(q)+' × '+fmt(it.price)+(dc?' − خصم '+fmt(dc)+'%':'')+' = '+fmt(amt)):'سعر الوحدة '+fmt(it.price)+'. اكتب العدد.';
+ const ct=cartTxt(q,it.cart);
+ $('fHint').textContent=q?(fmt(q)+' قطعه'+(ct?' ('+ct+')':'')+' × '+fmt(it.price)+(dc?' − خصم '+fmt(dc)+'%':'')+' = '+fmt(amt)):'سعر الوحدة '+fmt(it.price)+'. اكتب العدد.';
  if(!q)return;
- const desc=it.name+' × '+fmt(q)+' بسعر '+fmt(it.price)+(dc?' خصم عرض '+fmt(dc)+'%':'');
+ const desc=fmt(q)+' قطعه '+it.name+(ct?' ('+ct+')':'')+' سعر '+fmt(it.price)+(dc?' خصم عرض '+fmt(dc)+'%':'');
  if(!$('fDesc').value.trim()||$('fDesc').value===autoDesc){$('fDesc').value=desc;autoDesc=desc}
  if((!$('fDeb').value.trim()||$('fDeb').value===autoAmt)&&!num($('fCre').value)){$('fDeb').value=String(amt);autoAmt=String(amt)}
 }
@@ -377,17 +380,17 @@ $('fDisc').oninput=calcItem;
 
 $('fItem').onchange=calcItem;$('fQty').oninput=calcItem;
 function itemForm(i){
- st.itemEditId=i?i.id:null;$('iName').value=i?i.name:'';$('iPrice').value=i?i.price:'';
+ st.itemEditId=i?i.id:null;$('iName').value=i?i.name:'';$('iPrice').value=i?i.price:'';$('iCart').value=i&&i.cart?i.cart:'';
  $('iSave').textContent=i?'حفظ التعديل':'إضافة صنف';$('iDel').hidden=!i;$('iDel').classList.remove('sure');$('iDel').textContent='حذف الصنف';renderItems();
 }
 $('itemsBtn').onclick=()=>{if(!st.user){fail({code:'auth'});return}itemForm(null);$('iDlg').showModal()};
 $('iClose').onclick=()=>$('iDlg').close();
 $('iList').onclick=e=>{const d=e.target.closest('div[data-id]');if(!d)return;const i=st.items.find(x=>x.id===d.dataset.id);if(i){itemForm(i);$('iPrice').focus()}};
 $('iF').onsubmit=async e=>{
- e.preventDefault();const name=$('iName').value.trim(),price=n2(num($('iPrice').value));if(!name||busy)return;busy=true;
+ e.preventDefault();const name=$('iName').value.trim(),price=n2(num($('iPrice').value)),cv=Math.round(num($('iCart').value)),per_carton=cv>0?cv:null;if(!name||busy)return;busy=true;
  try{
-  if(st.itemEditId){const r=mapI(chk(await st.sb.from('ledger_items').update({name,price}).eq('id',Number(st.itemEditId)).select().single()));const k=st.items.findIndex(x=>x.id===r.id);if(k>=0)st.items[k]=r;toast('اتعدل الصنف')}
-  else{st.items.push(mapI(chk(await st.sb.from('ledger_items').insert({name,price}).select().single())));toast('اتضاف الصنف')}
+  if(st.itemEditId){const r=mapI(chk(await st.sb.from('ledger_items').update({name,price,per_carton}).eq('id',Number(st.itemEditId)).select().single()));const k=st.items.findIndex(x=>x.id===r.id);if(k>=0)st.items[k]=r;toast('اتعدل الصنف')}
+  else{st.items.push(mapI(chk(await st.sb.from('ledger_items').insert({name,price,per_carton}).select().single())));toast('اتضاف الصنف')}
   itemForm(null);$('iName').focus();
  }catch(err){toast('ما اتحفظش الصنف. جرب تاني.')}finally{busy=false}
 };
