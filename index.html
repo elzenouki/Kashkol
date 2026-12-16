@@ -285,7 +285,7 @@ const fmt=n=>{const v=Math.round(n*100)/100;return v.toLocaleString('en-US',{min
 const num=s=>{s=String(s||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,m=>m==='٫'?'.':'').replace(/\s/g,'');const v=parseFloat(s);return isFinite(v)?v:0};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const QTY_RE=/^([\d,.]+)(?= قطعه )/;
+const QTY_RE=/^([\d,.]+)(?= (?:قطعه )?\S.* سعر [\d,.]+)/;
 const descHtml=s=>{s=String(s||'');const m=s.match(QTY_RE);return m?'<b class="qty">'+esc(m[1])+'</b>'+esc(s.slice(m[1].length)):esc(s)};
 const showDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return esc(s);const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
@@ -367,7 +367,7 @@ function calcItem(){
  const ct=cartTxt(q,it.cart);
  $('fHint').textContent=q?(fmt(q)+' قطعه'+(ct?' ('+ct+')':'')+' × '+fmt(it.price)+(dc?' − خصم '+fmt(dc)+'%':'')+' = '+fmt(amt)):'سعر الوحدة '+fmt(it.price)+'. اكتب العدد.';
  if(!q)return;
- const desc=fmt(q)+' قطعه '+it.name+(ct?' ('+ct+')':'')+' سعر '+fmt(it.price)+(dc?' خصم عرض '+fmt(dc)+'%':'');
+ const desc=fmt(q)+' '+it.name+(ct?' ('+ct+')':'')+' سعر '+fmt(it.price)+(dc?' خصم عرض '+fmt(dc)+'%':'');
  if(!$('fDesc').value.trim()||$('fDesc').value===autoDesc){$('fDesc').value=desc;autoDesc=desc}
  if((!$('fDeb').value.trim()||$('fDeb').value===autoAmt)&&!num($('fCre').value)){$('fDeb').value=String(amt);autoAmt=String(amt)}
 }
