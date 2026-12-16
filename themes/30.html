@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>30 تصميم للكشكول — اختار واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Baloo+Bhaijaan+2:wght@400;600;800&family=Cairo:wght@400;600;800&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lalezar&family=Markazi+Text:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9ecee;color:#14161a;font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+.intro{max-width:1100px;margin:0 auto;padding:22px 16px 6px}
+.intro h1{margin:0 0 6px;font-size:28px}
+.intro p{margin:0;color:#5b6670}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jump a{padding:7px 14px;border-radius:999px;background:#fff;color:#14161a;text-decoration:none;border:1px solid #cfd6da;font-weight:500;font-size:15px}
+.opt{max-width:1100px;margin:30px auto 0;padding:0 16px}
+.opt>h2{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:10px}
+.opt>h2 span{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 6px;border-radius:999px;background:#14161a;color:#fff;font-size:17px}
+.opt>p{margin:0 0 12px;color:#5b6670}
+.note{max-width:1100px;margin:26px auto 0;padding:0 16px;color:#5b6670}
+/* ---- mockup ---- */
+.t{background:var(--pg);color:var(--ink);font-family:var(--font),system-ui,sans-serif;font-size:var(--fs,16px);border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.16)}
+.t header{background:var(--hb);color:var(--hi);padding:18px 18px 22px;border-bottom:var(--hbb,0)}
+.t .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.t h3{margin:0;font-size:clamp(24px,3.6vw,36px);line-height:1.15;font-family:var(--tfont,var(--font)),system-ui,sans-serif;color:var(--ht,inherit)}
+.t .acc{display:flex;gap:8px;flex-wrap:wrap}
+.t .sel,.t .hb{min-height:42px;padding:0 14px;border-radius:var(--rad);display:inline-flex;align-items:center;font-size:.94em}
+.t .sel{background:var(--selbg,#fff);color:var(--selink,#14161a);border:1px solid var(--selb,transparent)}
+.t .hb{border:1px solid var(--hbtnb,rgba(255,255,255,.45));color:var(--hbtn,inherit);background:var(--hbtnbg,transparent)}
+.t.hl-center .top{flex-direction:column;align-items:center;text-align:center}
+.t.hl-center .acc{justify-content:center}
+.t .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.t .fig{border-radius:var(--crad);padding:12px 14px}
+.t .fig small{display:block;font-size:14px;opacity:.85}
+.t .fig b{display:block;font-size:clamp(20px,3.2vw,32px);line-height:1.15;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.t .fig i{display:block;font-style:normal;font-size:13px;min-height:1.3em}
+/* figures: cards */
+.t.f-cards .fig{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow,0 2px 8px rgba(16,24,40,.05))}
+.t.f-cards .fig small{color:var(--mu);opacity:1}
+.t.f-cards .fig.deb b{color:var(--debc,inherit)}.t.f-cards .fig.cre b{color:var(--crec,inherit)}
+.t.f-cards .fig i{color:var(--red)}
+.t.f-cards .fig.main{background:var(--mainbg,var(--ac));color:var(--maini,var(--aci));border-color:transparent}
+.t.f-cards .fig.main small{color:inherit;opacity:.85}
+/* figures: tiles */
+.t.f-tiles .fig{border:0}
+.t.f-tiles .fig.deb{background:var(--tdeb);color:var(--tilei,#fff)}
+.t.f-tiles .fig.cre{background:var(--tcre);color:var(--tilei,#fff)}
+.t.f-tiles .fig.main{background:var(--mainbg,var(--ac));color:var(--maini,var(--aci))}
+/* figures: inline in header */
+.t.f-inline .figs{gap:0}
+.t.f-inline .fig{background:transparent;border:0;border-inline-start:1px solid var(--hline);border-radius:0;padding:2px 16px}
+.t.f-inline .fig:first-child{border-inline-start:0;padding-inline-start:0}
+.t.f-inline .fig.main b{color:var(--hacc,inherit)}
+.t.f-inline .fig i{color:var(--hret,var(--red))}
+.t.hl-center.f-inline .fig{text-align:center}.t.hl-center.f-inline .fig b{text-align:center}
+/* figures: glass on header */
+.t.f-glass .fig{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28)}
+.t.f-glass .fig.main{background:var(--mainbg,rgba(255,255,255,.95));color:var(--maini,var(--ac));border-color:transparent}
+.t.f-glass .fig i{color:#ffd6d6}
+/* main */
+.t main{padding:0 18px 18px}
+.t .mode{display:flex;gap:8px;padding-top:14px}
+.t .mode span{padding:8px 16px;border-radius:999px;font-size:.94em;border:1px solid var(--line);background:var(--card)}
+.t .mode .on{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.t .form{display:grid;grid-template-columns:120px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:12px 0 14px}
+.t.m-card .form{background:var(--card);border:1px solid var(--line);border-radius:var(--crad);padding:14px;margin:12px 0 14px}
+.t .form label{display:block;font-size:13px;color:var(--mu)}
+.t .in{min-height:44px;border-radius:var(--rad);padding:0 12px;display:flex;align-items:center;font-size:.94em;background:var(--in);border:1px solid var(--inb);color:var(--mu)}
+.t.b-pill .in,.t.b-pill .btn,.t.b-pill .sel,.t.b-pill .hb{border-radius:999px}
+.t .btn{min-height:44px;padding:0 20px;border-radius:var(--rad);display:inline-flex;align-items:center;justify-content:center;font-weight:700;background:var(--btn,var(--ac));color:var(--btni,var(--aci))}
+/* table */
+.t table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.94em}
+.t th{text-align:start;font-weight:600;font-size:13px;padding:9px 10px;color:var(--thi,var(--mu));background:var(--thbg,transparent);border-bottom:1px solid var(--line)}
+.t td{padding:11px 10px;border-bottom:1px solid var(--line2,var(--line))}
+.t .n{text-align:left;direction:ltr;white-space:nowrap}
+.t .d{white-space:nowrap;color:var(--mu)}
+.t .bal{font-weight:700}
+.t tr.op td{font-style:italic;color:var(--mu)}
+.t tfoot td{font-weight:700;background:var(--tfbg,transparent);border-top:2px solid var(--tfb,var(--ac));border-bottom:0}
+.t.tb-boxed .tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--crad);overflow:hidden}
+.t.tb-zebra tbody tr:nth-child(even) td{background:var(--zeb)}
+.t.tb-grid th,.t.tb-grid td{border:1px solid var(--line)}
+.t.tb-grid tfoot td{border-top:2px solid var(--tfb,var(--ac))}
+.t.tb-dashed td{border-bottom:1px dashed var(--line)}.t.tb-dashed th{border-bottom:1px dashed var(--line)}
+.t.tb-ledger table{background:repeating-linear-gradient(transparent 0 39px,var(--ledl) 39px 40px)}
+.t.tb-ledger th{border-bottom:2px solid var(--ledm);height:40px;padding:0 10px}
+.t.tb-ledger td{border:0;height:40px;padding:0 10px}
+.t.tb-ledger td:first-child{border-left:2px solid var(--ledm)}
+.t.tb-ledger tfoot td{border-top:3px double var(--ink)}
+.t.tb-cards table{border-collapse:separate;border-spacing:0 8px}
+.t.tb-cards th{border:0;padding-bottom:0}
+.t.tb-cards td{background:var(--card);border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.t.tb-cards td:first-child{border-radius:0 var(--crad) var(--crad) 0;border-right:1px solid var(--line)}
+.t.tb-cards td:last-child{border-radius:var(--crad) 0 0 var(--crad);border-left:1px solid var(--line)}
+.t.tb-cards tfoot td{border-top:2px solid var(--ac)}
+/* returns always red */
+.t tbody tr.ret td{color:var(--red);background:var(--retbg,#fff4f3)}
+.t.tb-ledger tbody tr.ret td{background:transparent}
+@media(max-width:720px){.t .form{grid-template-columns:1fr 1fr}.t .form .w,.t .form .btn{grid-column:1/-1}.t .figs{grid-template-columns:1fr 1fr}.t .figs .main{grid-column:1/-1}.t.f-inline .fig.main{border-inline-start:0;padding-inline-start:0;padding-top:8px}.t table{font-size:13px}.t th,.t td{padding:8px 5px}.t.tb-ledger th,.t.tb-ledger td{padding:0 5px}}
+/* sheet mode for pictures */
+body.sheet{background:#e9ecee;width:1560px}
+body.sheet .intro,body.sheet .note{display:none}
+body.sheet #grid{display:grid;grid-template-columns:repeat(3,500px);gap:20px;padding:20px;justify-content:center}
+body.sheet .opt{display:none;margin:0;padding:0;width:820px;zoom:.61;max-width:none}
+body.sheet .opt.on{display:block}
+body.sheet .opt>p{display:none}
+body.sheet .opt>h2{font-size:30px}
+
+.t1{--pg:#fbf5e6;--ink:#1f2a44;--mu:#7a6a4f;--ac:#6b3f1d;--aci:#fff;--hb:#6b3f1d;--hi:#fdf3dc;--card:#fffaf0;--line:#d8c7a4;--in:#fffaf0;--inb:#d8c7a4;--red:#c0392b;--rad:10px;--crad:14px;--font:"Amiri",serif;--hline:rgba(253,243,220,.35);--tfont:"Aref Ruqaa",serif;--hbb:4px double #c8a26a;--btn:#1f2a44;--btni:#fbf5e6;--selbg:#fdf3dc;--selink:#3b2410;--hbtnb:#d9b887;--hacc:#ffe2a8;--hret:#ffb4a8;--ledl:#cfdbe8;--ledm:#e2a9a1;--thi:#7a2b22;--fs:17px}
+
+.t2{--pg:#ffffff;--ink:#1d2b53;--mu:#5b6670;--ac:#2f5bd3;--aci:#fff;--hb:#fff;--hi:#1d2b53;--card:#f5f8ff;--line:#c9d6f5;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:14px;--font:"Tajawal";--hline:rgba(255,255,255,.3);--ht:#2f5bd3;--hbb:3px solid #2f5bd3;--hbtnb:#c9d6f5;--hbtn:#2f5bd3;--selbg:#eef3ff;--selb:#c9d6f5;--ledl:#d6e2fb;--ledm:#f2a3a3;--thi:#2f5bd3}
+
+.t3{--pg:#f4f5f7;--ink:#14161a;--mu:#5b6670;--ac:#13254a;--aci:#fff;--hb:#13254a;--hi:#fff;--card:#fff;--line:#d5d9e0;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:4px;--crad:4px;--font:"Noto Kufi Arabic";--hline:rgba(255,255,255,.3);--thbg:#13254a;--thi:#fff;--hbb:4px solid #c9a24a;--btn:#c9a24a;--btni:#13254a;--mainbg:#c9a24a;--maini:#13254a;--fs:15px}
+
+.t4{--pg:#eefaf4;--ink:#14161a;--mu:#5b6670;--ac:#12a06a;--aci:#fff;--hb:#12a06a;--hi:#fff;--card:#fff;--line:#d3efe1;--in:#f7fcfa;--inb:#d3efe1;--red:#c62828;--rad:999px;--crad:22px;--font:"Cairo";--hline:rgba(255,255,255,.3);--zeb:#f3fbf7}
+
+.t5{--pg:#0b1426;--ink:#e6edf7;--mu:#8ea0bd;--ac:#22b8e8;--aci:#04121f;--hb:#0e1b33;--hi:#e6edf7;--card:#12223f;--line:#213456;--in:#0e1b33;--inb:#213456;--red:#ff6b6b;--rad:10px;--crad:14px;--font:"IBM Plex Sans Arabic";--hline:rgba(255,255,255,.3);--debc:#4ade80;--crec:#fbbf24;--selbg:#12223f;--selink:#e6edf7;--selb:#213456;--hbtnb:#213456;--hbtn:#9fdcf2;--retbg:rgba(255,107,107,.08)}
+
+.t6{--pg:#121212;--ink:#f1ece0;--mu:#a39b88;--ac:#d4af37;--aci:#121212;--hb:#000;--hi:#f1ece0;--card:#1c1c1c;--line:#2e2b25;--in:#1a1a1a;--inb:#3a352b;--red:#ff6b5e;--rad:10px;--crad:14px;--font:"El Messiri";--hline:#3a352b;--ht:#d4af37;--hacc:#d4af37;--selbg:#1c1c1c;--selink:#f1ece0;--selb:#3a352b;--hbtnb:#3a352b;--hbtn:#d4af37;--tfb:#d4af37}
+
+.t7{--pg:#f6f3ff;--ink:#14161a;--mu:#5b6670;--ac:#6d4aff;--aci:#fff;--hb:linear-gradient(135deg,#7c5cff,#a78bfa);--hi:#fff;--card:#fff;--line:#e4dcff;--in:#faf8ff;--inb:#e4dcff;--red:#c62828;--rad:10px;--crad:18px;--font:"Readex Pro";--hline:rgba(255,255,255,.3);--zeb:#faf8ff;--selb:transparent}
+
+.t8{--pg:#fff6f7;--ink:#14161a;--mu:#5b6670;--ac:#d6457a;--aci:#fff;--hb:#fff;--hi:#3b1f2b;--card:#fff;--line:#f6d5df;--in:#fff9fa;--inb:#f3cfd9;--red:#c62828;--rad:10px;--crad:14px;--font:"Almarai";--hline:rgba(255,255,255,.3);--ht:#d6457a;--hbb:1px solid #f6d5df;--hbtnb:#f3cfd9;--hbtn:#d6457a;--selbg:#fff0f4;--selb:#f3cfd9;--retbg:#ffecec}
+
+.t9{--pg:#ffffff;--ink:#14161a;--mu:#5b6670;--ac:#ff7a00;--aci:#fff;--hb:#ff7a00;--hi:#fff;--card:#fff;--line:#e3e8ec;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:14px;--font:"Changa";--hline:rgba(255,255,255,.3);--tdeb:#1e9e5a;--tcre:#2563eb;--mainbg:#fff;--maini:#c2410c;--zeb:#fff6ee;--thbg:#fff1e3;--thi:#b45309;--btn:#1f2937;--btni:#fff}
+
+.t10{--pg:#fbf7f4;--ink:#2a1416;--mu:#5b6670;--ac:#7b1e2b;--aci:#fff;--hb:#7b1e2b;--hi:#fbefe9;--card:#fff;--line:#ecdcd6;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:14px;--font:"Markazi Text",serif;--hline:rgba(255,255,255,.3);--hbb:4px solid #d9a441;--fs:18px;--hacc:#ffd27a;--hret:#ffc2b8;--tfb:#7b1e2b}
+
+.t11{--pg:#f3f4f6;--ink:#111827;--mu:#6b7280;--ac:#374151;--aci:#fff;--hb:#fff;--hi:#111827;--card:#fff;--line:#e5e7eb;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:6px;--crad:8px;--font:"IBM Plex Sans Arabic";--hline:rgba(255,255,255,.3);--hbb:1px solid #e5e7eb;--thbg:#f9fafb;--hbtnb:#d1d5db;--hbtn:#374151;--selbg:#f9fafb;--selb:#d1d5db}
+
+.t12{--pg:#ffffff;--ink:#000;--mu:#777;--ac:#000;--aci:#fff;--hb:#fff;--hi:#000;--card:#fff;--line:#eee;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:0;--crad:0;--font:"Almarai";--hline:#ddd;--hbtnb:#000;--hbtn:#000;--selbg:#fff;--selb:#000;--hacc:#000;--thi:#000;--btn:#000}
+
+.t13{--pg:transparent;--ink:#fff;--mu:rgba(255,255,255,.8);--ac:#fff;--aci:#1e1b4b;--hb:transparent;--hi:#fff;--card:rgba(255,255,255,.16);--line:rgba(255,255,255,.28);--in:rgba(255,255,255,.14);--inb:rgba(255,255,255,.3);--red:#ffd0d0;--rad:10px;--crad:14px;--font:"Readex Pro";--hline:rgba(255,255,255,.3);--retbg:rgba(220,38,38,.45);--thbg:rgba(255,255,255,.1);--thi:#fff;--selbg:rgba(255,255,255,.92)}
+.t13{background:linear-gradient(135deg,#4f46e5,#06b6d4 60%,#22c55e)}.t13 .fig,.t13 .form,.t13 .tbl{backdrop-filter:blur(8px)}
+.t14{--pg:#0a0a0f;--ink:#e9e9f2;--mu:#8b8ba7;--ac:#39ff88;--aci:#0a0a0f;--hb:#0a0a0f;--hi:#fff;--card:#12121a;--line:#24243a;--in:#0f0f16;--inb:#2a2a44;--red:#ff3b6b;--rad:10px;--crad:14px;--font:"Readex Pro";--hline:rgba(255,255,255,.3);--hbb:1px solid #39ff88;--ht:#39ff88;--debc:#39ff88;--crec:#ffb347;--selbg:#12121a;--selink:#e9e9f2;--selb:#2a2a44;--hbtnb:#2a2a44;--hbtn:#39ff88;--mainbg:#12121a;--maini:#39ff88}
+.t14 h3{text-shadow:0 0 12px #39ff8880}.t14 .fig{box-shadow:0 0 0 1px #39ff8840,0 0 18px #39ff8820}
+.t15{--pg:#f7efe3;--ink:#3d2b1f;--mu:#8a7360;--ac:#c0603a;--aci:#fff;--hb:#e9d7bf;--hi:#3d2b1f;--card:#fffaf3;--line:#e6d3b8;--in:#fffaf3;--inb:#e6d3b8;--red:#c62828;--rad:6px;--crad:6px;--font:"Reem Kufi";--hline:rgba(255,255,255,.3);--ht:#c0603a;--hbtnb:#c9ae8a;--hbtn:#6b4a33;--selbg:#fffaf3;--selb:#d8c2a2}
+
+.t16{--pg:#f5f6ee;--ink:#252a1a;--mu:#5b6670;--ac:#5a6b2c;--aci:#fff;--hb:#3f4d1f;--hi:#f2f4e6;--card:#fff;--line:#dfe3cf;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:14px;--font:"Tajawal";--hline:rgba(255,255,255,.3);--tdeb:#6b7f34;--tcre:#b0892f;--mainbg:#f2f4e6;--maini:#3f4d1f;--zeb:#f7f8f0;--thbg:#e9ecda;--thi:#3f4d1f}
+
+.t17{--pg:#f0f8fb;--ink:#14161a;--mu:#5b6670;--ac:#0e7490;--aci:#fff;--hb:linear-gradient(120deg,#0e7490,#0891b2 55%,#22d3ee);--hi:#fff;--card:#fff;--line:#d4ecf3;--in:#f7fcfe;--inb:#d4ecf3;--red:#c62828;--rad:10px;--crad:14px;--font:"Cairo";--hline:rgba(255,255,255,.3)}
+.t17 header{border-radius:0 0 28px 28px}
+.t18{--pg:#050b05;--ink:#46ff7a;--mu:#2bbf55;--ac:#46ff7a;--aci:#050b05;--hb:#050b05;--hi:#46ff7a;--card:#071207;--line:#1c4a26;--in:#050b05;--inb:#1c6b30;--red:#ff5555;--rad:0;--crad:0;--font:"Courier New","Noto Kufi Arabic",monospace;--hline:#1c4a26;--hbb:1px dashed #46ff7a;--selbg:#050b05;--selink:#46ff7a;--selb:#46ff7a;--hbtnb:#46ff7a;--hbtn:#46ff7a;--hret:#ff5555}
+
+.t19{--pg:#f2f8ff;--ink:#14161a;--mu:#5b6670;--ac:#2b7de9;--aci:#fff;--hb:#e3f0ff;--hi:#0f2a4d;--card:#fff;--line:#d6e6fa;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:16px;--font:"Almarai";--hline:rgba(255,255,255,.3);--ht:#2b7de9;--hbtnb:#b9d4f5;--hbtn:#2b7de9;--selbg:#fff;--selb:#b9d4f5}
+
+.t20{--pg:#1e1410;--ink:#f3e6d8;--mu:#b49c86;--ac:#e0a96d;--aci:#1e1410;--hb:#2a1c16;--hi:#f3e6d8;--card:#2a1c16;--line:#3f2c22;--in:#241812;--inb:#4a3428;--red:#ff7a6b;--rad:10px;--crad:14px;--font:"Markazi Text",serif;--hline:rgba(255,255,255,.3);--fs:18px;--zeb:#241812;--selbg:#2a1c16;--selink:#f3e6d8;--selb:#4a3428;--hbtnb:#4a3428;--hbtn:#e0a96d}
+
+.t21{--pg:#ffffff;--ink:#14161a;--mu:#5b6670;--ac:#3730a3;--aci:#fff;--hb:linear-gradient(135deg,#1e3a8a,#4338ca 60%,#6d28d9);--hi:#fff;--card:#fff;--line:#e3e8ec;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:14px;--font:"Cairo";--hline:rgba(255,255,255,.3);--tdeb:#16a34a;--tcre:#ea580c;--mainbg:#fff;--maini:#1e1b4b;--btn:#facc15;--btni:#1e1b4b;--zeb:#f5f7ff;--thbg:#1e1b4b;--thi:#fff}
+
+.t22{--pg:#fff8d6;--ink:#111;--mu:#5b6670;--ac:#111;--aci:#fff;--hb:#ffd23f;--hi:#111;--card:#fff;--line:#111;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:8px;--crad:10px;--font:"Changa";--hline:rgba(255,255,255,.3);--hbb:3px solid #111;--mainbg:#ff6b9d;--maini:#111;--btn:#4ade80;--btni:#111;--thbg:#111;--thi:#ffd23f;--selbg:#fff;--line2:#e8dfb0}
+.t22 .fig,.t22 .in,.t22 .btn,.t22 .sel,.t22 .hb,.t22 .mode span,.t22 .tbl{border:3px solid #111!important;box-shadow:4px 4px 0 #111}
+.t23{--pg:#f8f5ec;--ink:#1a2e22;--mu:#5b6670;--ac:#0f3d2e;--aci:#fff;--hb:#0f3d2e;--hi:#f3ead2;--card:#fffdf6;--line:#e3dcc4;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:14px;--font:"Amiri",serif;--hline:rgba(230,199,110,.35);--ht:#e6c76e;--hbb:3px double #c9a24a;--fs:17px;--tfont:"Aref Ruqaa",serif;--hacc:#e6c76e;--hret:#ffb8a8;--thi:#0f3d2e;--tfb:#c9a24a;--btn:#0f3d2e}
+
+.t24{--pg:#ffffff;--ink:#14161a;--mu:#5b6670;--ac:#217346;--aci:#fff;--hb:#217346;--hi:#fff;--card:#fff;--line:#d4d4d4;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:2px;--crad:2px;--font:"Segoe UI",Tahoma,"IBM Plex Sans Arabic";--hline:rgba(255,255,255,.3);--thbg:#f0f0f0;--thi:#444;--fs:15px}
+.t24 th{text-align:center}.t24 tbody td.d{background:#f7f7f7}
+.t25{--pg:#fff;--ink:#222;--mu:#666;--ac:#222;--aci:#fff;--hb:#fff;--hi:#222;--card:#fff;--line:#999;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:0;--crad:0;--font:"Courier New","Tajawal",monospace;--hline:#bbb;--hbb:2px dashed #999;--hbtnb:#999;--hbtn:#222;--selbg:#fff;--selb:#999;--hacc:#000;--btn:#222}
+.t25{max-width:620px;margin:0 auto}.t25 .fig{text-align:center}
+.t26{--pg:#fbfde8;--ink:#14161a;--mu:#5b6670;--ac:#84cc16;--aci:#1a2e05;--hb:#1a2e05;--hi:#ecfccb;--card:#fff;--line:#e5f3c0;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:20px;--font:"Readex Pro";--hline:rgba(255,255,255,.3);--ht:#bef264;--mainbg:#bef264;--maini:#1a2e05;--zeb:#f7fbe4;--btn:#84cc16;--btni:#1a2e05;--hbtnb:#3f5e12;--hbtn:#bef264}
+
+.t27{--pg:#1f2329;--ink:#e6e8eb;--mu:#9aa1ab;--ac:#5b8def;--aci:#fff;--hb:#181b20;--hi:#e6e8eb;--card:#262a31;--line:#343a43;--in:#1c1f24;--inb:#3a414b;--red:#ff7b72;--rad:10px;--crad:8px;--font:"IBM Plex Sans Arabic";--hline:rgba(255,255,255,.3);--thbg:#20242a;--selbg:#262a31;--selink:#e6e8eb;--selb:#3a414b;--hbtnb:#3a414b;--hbtn:#c9d1d9}
+
+.t28{--pg:#f4f4f2;--ink:#14161a;--mu:#5b6670;--ac:#f5b800;--aci:#1c1c1c;--hb:#1c1c1c;--hi:#fff;--card:#fff;--line:#e3e8ec;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:14px;--font:"Tajawal";--hline:rgba(255,255,255,.3);--ht:#f5b800;--tdeb:#2b2b2b;--tcre:#4a4a4a;--mainbg:#f5b800;--maini:#1c1c1c;--zeb:#fafaf7;--thbg:#1c1c1c;--thi:#f5b800;--tfont:"Lalezar";--btn:#1c1c1c;--btni:#f5b800}
+
+.t29{--pg:#fdfbff;--ink:#2d2a4a;--mu:#5b6670;--ac:#7c83db;--aci:#fff;--hb:#fff;--hi:#2d2a4a;--card:#fff;--line:#eeeaf7;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:18px;--font:"Baloo Bhaijaan 2";--hline:rgba(255,255,255,.3);--hbb:1px solid #eeeaf7;--tdeb:#c8f1dc;--tcre:#ffe0c2;--mainbg:#d9d6ff;--maini:#2d2a4a;--tilei:#2d2a4a;--hbtnb:#dcd8f0;--hbtn:#5a5fc0;--selbg:#f6f4ff;--selb:#dcd8f0}
+
+.t30{--pg:#f5f7fb;--ink:#14161a;--mu:#5b6670;--ac:#f97316;--aci:#fff;--hb:#0b1f3a;--hi:#fff;--card:#fff;--line:#dde3ee;--in:#f6f8fa;--inb:#e3e8ec;--red:#c62828;--rad:10px;--crad:12px;--font:"Noto Kufi Arabic";--hline:rgba(255,255,255,.3);--thbg:#0b1f3a;--thi:#fff;--mainbg:#f97316;--maini:#fff;--fs:15px}
+
+</style>
+</head>
+<body>
+<div class="intro">
+ <h1>30 تصميم للكشكول</h1>
+ <p>دي معاينة بأرقام تجريبية بس، والكشكول بتاعك لسه بالشكل الحالي (حديث فاتح). اختار التصميم اللي يعجبك وقولّي رقمه.</p>
+ <div class="jump"><a href="#s1">1. ورق كشكول</a><a href="#s2">2. دفتر مدرسة</a><a href="#s3">3. بنكي رسمي</a><a href="#s4">4. نعناعي</a><a href="#s5">5. ليلي أزرق</a><a href="#s6">6. أسود ودهبي</a><a href="#s7">7. بنفسجي ناعم</a><a href="#s8">8. وردي هادي</a><a href="#s9">9. برتقالي حيوي</a><a href="#s10">10. عنابي</a><a href="#s11">11. رمادي مهني</a><a href="#s12">12. أبيض بسيط جدًا</a><a href="#s13">13. زجاجي</a><a href="#s14">14. نيون</a><a href="#s15">15. صحراوي</a><a href="#s16">16. زيتوني</a><a href="#s17">17. بحري</a><a href="#s18">18. شاشة قديمة</a><a href="#s19">19. سماوي</a><a href="#s20">20. شوكولاتة</a><a href="#s21">21. ألوان جريئة</a><a href="#s22">22. مرح</a><a href="#s23">23. أخضر ملكي</a><a href="#s24">24. شكل إكسل</a><a href="#s25">25. فاتورة كاشير</a><a href="#s26">26. ليموني</a><a href="#s27">27. رمادي غامق</a><a href="#s28">28. أسود وأصفر</a><a href="#s29">29. باستيل</a><a href="#s30">30. كحلي وبرتقالي</a></div>
+</div>
+<div id="grid">
+<section class="opt" id="s1"><h2><span>1</span>ورق كشكول</h2><p>خلفية كريمي وسطور مسطرة وهامش أحمر، وخط نسخ زي الدفتر الورق.</p><div class="t t1 f-inline tb-ledger" data-m></div></section>
+<section class="opt" id="s2"><h2><span>2</span>دفتر مدرسة</h2><p>أبيض بسطور زرقا وهامش أزرق، والعنوان بالأزرق.</p><div class="t t2 f-cards tb-ledger hl-plain" data-m></div></section>
+<section class="opt" id="s3"><h2><span>3</span>بنكي رسمي</h2><p>كحلي ودهبي بزوايا حادة وجدول مقفول زي كشوف البنوك.</p><div class="t t3 f-cards tb-grid" data-m></div></section>
+<section class="opt" id="s4"><h2><span>4</span>نعناعي</h2><p>أخضر فاتح منعش، كروت مدورة جدًا وزراير على شكل كبسولة.</p><div class="t t4 f-cards tb-boxed tb-zebra m-card" data-m></div></section>
+<section class="opt" id="s5"><h2><span>5</span>ليلي أزرق</h2><p>كحلي غامق مريح بالليل، المدين بالأخضر والدائن بالأصفر.</p><div class="t t5 f-cards tb-lines" data-m></div></section>
+<section class="opt" id="s6"><h2><span>6</span>أسود ودهبي</h2><p>أسود فخم بلمسات دهبي وخط عربي أنيق.</p><div class="t t6 f-inline tb-lines" data-m></div></section>
+<section class="opt" id="s7"><h2><span>7</span>بنفسجي ناعم</h2><p>هيدر متدرج بنفسجي وكروت شفافة فوقه، والباقي أبيض.</p><div class="t t7 f-glass tb-boxed tb-zebra m-card" data-m></div></section>
+<section class="opt" id="s8"><h2><span>8</span>وردي هادي</h2><p>أبيض ووردي فاتح، وكل حركة في الجدول كارت لوحدها.</p><div class="t t8 f-cards tb-cards hl-plain b-pill" data-m></div></section>
+<section class="opt" id="s9"><h2><span>9</span>برتقالي حيوي</h2><p>هيدر برتقالي ومربعات ألوان للأرقام، وجدول مقلم.</p><div class="t t9 f-tiles tb-zebra" data-m></div></section>
+<section class="opt" id="s10"><h2><span>10</span>عنابي</h2><p>عنابي غامق مع خط دهبي، والأرقام في سطر واحد في الهيدر.</p><div class="t t10 f-inline tb-lines" data-m></div></section>
+<section class="opt" id="s11"><h2><span>11</span>رمادي مهني</h2><p>رمادي هادي وبسيط زي برامج المكاتب، من غير ألوان كتير.</p><div class="t t11 f-cards tb-boxed hl-plain m-card" data-m></div></section>
+<section class="opt" id="s12"><h2><span>12</span>أبيض بسيط جدًا</h2><p>أبيض وأسود بس، من غير كروت ولا ألوان، والعنوان في النص.</p><div class="t t12 f-inline tb-lines hl-center" data-m></div></section>
+<section class="opt" id="s13"><h2><span>13</span>زجاجي</h2><p>خلفية متدرجة ألوان وكل حاجة فوقها شفافة زي الزجاج.</p><div class="t t13 f-glass tb-boxed m-card" data-m></div></section>
+<section class="opt" id="s14"><h2><span>14</span>نيون</h2><p>أسود مع أخضر نيون منور، شكل ألعاب وتكنولوجيا.</p><div class="t t14 f-cards tb-lines" data-m></div></section>
+<section class="opt" id="s15"><h2><span>15</span>صحراوي</h2><p>ألوان رملي وطوبي دافية، وخط كوفي، وخطوط متقطعة في الجدول.</p><div class="t t15 f-cards tb-dashed" data-m></div></section>
+<section class="opt" id="s16"><h2><span>16</span>زيتوني</h2><p>أخضر زيتوني هادي ومربعات ألوان ترابية للأرقام.</p><div class="t t16 f-tiles tb-zebra" data-m></div></section>
+<section class="opt" id="s17"><h2><span>17</span>بحري</h2><p>هيدر متدرج أزرق بحري بحواف مدورة من تحت.</p><div class="t t17 f-glass tb-boxed m-card" data-m></div></section>
+<section class="opt" id="s18"><h2><span>18</span>شاشة قديمة</h2><p>أخضر على أسود زي شاشات الكمبيوتر القديمة.</p><div class="t t18 f-inline tb-dashed" data-m></div></section>
+<section class="opt" id="s19"><h2><span>19</span>سماوي</h2><p>أزرق سماوي فاتح وكروت بيضا، وزراير كبسولة.</p><div class="t t19 f-cards tb-lines b-pill" data-m></div></section>
+<section class="opt" id="s20"><h2><span>20</span>شوكولاتة</h2><p>بني غامق دافي بلمسة كراميل، مريح بالليل.</p><div class="t t20 f-cards tb-zebra" data-m></div></section>
+<section class="opt" id="s21"><h2><span>21</span>ألوان جريئة</h2><p>هيدر أزرق بنفسجي ومربعات ملونة، وزرار الإضافة أصفر.</p><div class="t t21 f-tiles tb-zebra" data-m></div></section>
+<section class="opt" id="s22"><h2><span>22</span>مرح</h2><p>أصفر وألوان فاقعة بحواف سودا تقيلة وضل، شكل لعوب.</p><div class="t t22 f-cards tb-boxed" data-m></div></section>
+<section class="opt" id="s23"><h2><span>23</span>أخضر ملكي</h2><p>أخضر غامق ودهبي بخط عربي فخم، شكل رسمي ومحترم.</p><div class="t t23 f-inline tb-lines" data-m></div></section>
+<section class="opt" id="s24"><h2><span>24</span>شكل إكسل</h2><p>زي شيت إكسل: أخضر وخلايا بخطوط في كل حتة.</p><div class="t t24 f-cards tb-grid" data-m></div></section>
+<section class="opt" id="s25"><h2><span>25</span>فاتورة كاشير</h2><p>أبيض زي ورق الكاشير، خط آلة كاتبة وخطوط متقطعة.</p><div class="t t25 f-inline tb-dashed hl-center" data-m></div></section>
+<section class="opt" id="s26"><h2><span>26</span>ليموني</h2><p>هيدر غامق وأخضر ليموني منور، كروت مدورة.</p><div class="t t26 f-cards tb-zebra m-card b-pill" data-m></div></section>
+<section class="opt" id="s27"><h2><span>27</span>رمادي غامق</h2><p>رمادي فحمي هادي بأزرق خفيف، شكل برامج المحاسبة الاحترافية.</p><div class="t t27 f-cards tb-boxed m-card" data-m></div></section>
+<section class="opt" id="s28"><h2><span>28</span>أسود وأصفر</h2><p>أسود وأصفر واضحين جدًا، أرقام كبيرة في مربعات.</p><div class="t t28 f-tiles tb-zebra" data-m></div></section>
+<section class="opt" id="s29"><h2><span>29</span>باستيل</h2><p>ألوان باستيل فاتحة لكل رقم، والحركات كروت مدورة.</p><div class="t t29 f-tiles tb-cards hl-plain" data-m></div></section>
+<section class="opt" id="s30"><h2><span>30</span>كحلي وبرتقالي</h2><p>هيدر كحلي وكارت الرصيد برتقالي، والجدول في كارت.</p><div class="t t30 f-glass tb-boxed m-card" data-m></div></section>
+</div>
+<p class="note">المرتجع في كل التصميمات بيفضل بالأحمر، وكشف الحساب PDF مش هيتغير.</p>
+<script>
+const rows=[
+ {d:'',t:'رصيد افتتاحي',a:'',c:'',b:'5,000',op:1},
+ {d:'02/12/2026',t:'خلاط × 3 بسعر 400 خصم عرض 10%',a:'1,080',c:'',b:'6,080'},
+ {d:'05/12/2026',t:'مكواة بخار × 5 بسعر 650',a:'3,250',c:'',b:'9,330'},
+ {d:'08/12/2026',t:'نقدية تحت الحساب',a:'',c:'4,000',b:'5,330'},
+ {d:'10/12/2026',t:'مرتجع فاتورة 120',a:'',c:'650',b:'4,680',ret:1},
+ {d:'14/12/2026',t:'غلاية كهربا × 6 بسعر 300',a:'1,800',c:'',b:'6,480'}
+];
+const html=`<header><div class="top"><h3>كشكول الحسابات</h3><div class="acc"><span class="sel">الحاج محمود — المنصورة ▾</span><span class="hb">كشف حساب</span><span class="hb">الأصناف</span><span class="hb">حساب جديد</span></div></div>
+<div class="figs"><div class="fig deb"><small>إجمالي المدين</small><b>6,130</b><i></i></div><div class="fig cre"><small>إجمالي الدائن</small><b>4,650</b><i>منها مرتجعات 650</i></div><div class="fig main"><small>الرصيد الحالي (مدين)</small><b>6,480</b><i></i></div></div></header>
+<main><div class="mode"><span class="on">حركة عادية</span><span>مرتجع</span></div>
+<div class="form"><div><label>التاريخ</label><div class="in">15/12/2026</div></div><div class="w"><label>البيان</label><div class="in">مثلاً: فاتورة رقم 120</div></div><div><label>مدين</label><div class="in">0</div></div><div><label>دائن</label><div class="in">0</div></div><span class="btn">إضافة</span></div>
+<div class="tbl"><table><thead><tr><th>التاريخ</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">الرصيد</th></tr></thead><tbody>
+${rows.map(r=>`<tr class="${r.op?'op':''}${r.ret?' ret':''}"><td class="d">${r.d}</td><td>${r.t}</td><td class="n">${r.a}</td><td class="n">${r.c}</td><td class="n bal">${r.b}</td></tr>`).join('')}
+</tbody><tfoot><tr><td></td><td>الإجمالي</td><td class="n">6,130</td><td class="n">4,650</td><td class="n">6,480</td></tr></tfoot></table></div></main>`;
+document.querySelectorAll('[data-m]').forEach(el=>el.innerHTML=html);
+const sh=new URLSearchParams(location.search).get('sheet');
+if(sh){document.body.classList.add('sheet');const n=+sh;document.querySelectorAll('.opt').forEach((s,i)=>{if(i>=(n-1)*6&&i<n*6)s.classList.add('on')})}
+</script>
+</body>
+</html>
