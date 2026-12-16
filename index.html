@@ -132,6 +132,8 @@ table{border-collapse:collapse;background:#fff;border:1px solid var(--rule)}
 th{background:var(--teal);color:#fff;font-weight:600;border:1px solid var(--teal)}
 td{border:1px solid var(--rule)}
 tr.ret td{color:var(--red);background:#fff4f3}
+.qty{color:#8a6510;font-weight:700}
+tr.ret .qty{color:inherit}
 tfoot td{border-top:2px solid var(--teal);background:var(--soft)}
 .sheet{background:#fff}
 .sheet .co{color:var(--teal)}
@@ -283,6 +285,8 @@ const fmt=n=>{const v=Math.round(n*100)/100;return v.toLocaleString('en-US',{min
 const num=s=>{s=String(s||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,m=>m==='٫'?'.':'').replace(/\s/g,'');const v=parseFloat(s);return isFinite(v)?v:0};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const QTY_RE=/^([\d,.]+)(?= قطعه )/;
+const descHtml=s=>{s=String(s||'');const m=s.match(QTY_RE);return m?'<b class="qty">'+esc(m[1])+'</b>'+esc(s.slice(m[1].length)):esc(s)};
 const showDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return esc(s);const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
 const warn=t=>{const m=$('msg');m.hidden=!t;m.textContent=t||''};
@@ -305,7 +309,7 @@ function render(){
  for(const e of list){
   const d=num(e.debit),c=num(e.credit);bal+=d-c;td+=d;tc+=c;if(e.ret)tr+=d+c;
   if(q&&!String(e.desc||'').includes(q))continue;
-  html+='<tr data-id="'+esc(e.id)+'"'+(e.ret?' class="ret"':'')+'><td class="d">'+showDate(e.date)+'</td><td>'+esc(e.desc)+'</td><td class="n">'+(d?fmt(d):'')+'</td><td class="n">'+(c?fmt(c):'')+'</td><td class="n bal'+(bal<0?' neg':'')+'">'+fmt(bal)+'</td></tr>';
+  html+='<tr data-id="'+esc(e.id)+'"'+(e.ret?' class="ret"':'')+'><td class="d">'+showDate(e.date)+'</td><td>'+descHtml(e.desc)+'</td><td class="n">'+(d?fmt(d):'')+'</td><td class="n">'+(c?fmt(c):'')+'</td><td class="n bal'+(bal<0?' neg':'')+'">'+fmt(bal)+'</td></tr>';
  }
  if(!list.length&&!open)html='<tr><td colspan="5" class="empty">'+(st.loadedE?'لسه مفيش حركات في الحساب ده. ابدأ بأول سطر من فوق.':'جاري التحميل…')+'</td></tr>';
  $('rows').innerHTML=html;
@@ -524,7 +528,7 @@ function renderStmt(){
  h+='<h3>كشف حساب</h3><div class="meta"><span>الحساب: <b>'+esc(o.acc)+'</b></span><span>تاريخ الطباعة: '+dmy(today())+'</span></div><div class="meta"><span>'+esc(o.period)+'</span></div>';
  h+='<table><thead><tr><th>التاريخ</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">الرصيد</th></tr></thead><tbody>';
  h+='<tr class="open"><td></td><td>رصيد أول المدة</td><td></td><td></td><td class="n'+(o.opening<0?' neg':'')+'">'+fmt(o.opening)+'</td></tr>';
- for(const r of o.rows)h+='<tr'+(r.ret?' class="ret"':'')+'><td class="d">'+showDate(r.date)+'</td><td>'+esc(r.desc)+'</td><td class="n">'+(r.d?fmt(r.d):'')+'</td><td class="n">'+(r.c?fmt(r.c):'')+'</td><td class="n bal'+(r.b<0?' neg':'')+'">'+fmt(r.b)+'</td></tr>';
+ for(const r of o.rows)h+='<tr'+(r.ret?' class="ret"':'')+'><td class="d">'+showDate(r.date)+'</td><td>'+descHtml(r.desc)+'</td><td class="n">'+(r.d?fmt(r.d):'')+'</td><td class="n">'+(r.c?fmt(r.c):'')+'</td><td class="n bal'+(r.b<0?' neg':'')+'">'+fmt(r.b)+'</td></tr>';
  if(!o.rows.length)h+='<tr><td colspan="5" class="empty">مفيش حركات في الفترة دي</td></tr>';
  h+='</tbody><tfoot><tr><td></td><td>الإجمالي</td><td class="n">'+fmt(o.td)+'</td><td class="n">'+fmt(o.tc)+'</td><td></td></tr>';
  if(o.tr)h+='<tr class="retsum"><td></td><td>منها مرتجعات</td><td></td><td class="n">'+fmt(o.tr)+'</td><td></td></tr>';
@@ -554,7 +558,7 @@ $('sF').onsubmit=async e=>{
 };
 
 async function buildPdf(o){
- const W=794,H=1123,S=2,M=40,F='"Noto Kufi Arabic",system-ui,sans-serif',inner=W-2*M,RH=26,TEAL='#13254a',GOLD='#c9a24a',MUTE='#5b6670',INK='#14161a';
+ const W=794,H=1123,S=2,M=40,F='"Noto Kufi Arabic",system-ui,sans-serif',inner=W-2*M,RH=26,TEAL='#13254a',GOLD='#c9a24a',MUTE='#5b6670',INK='#14161a',QTY='#8a6510';
  try{await Promise.all([document.fonts.load('400 16px "Noto Kufi Arabic"'),document.fonts.load('700 16px "Noto Kufi Arabic"')])}catch(x){}
  const cols=[{t:'التاريخ',w:92},{t:'البيان',w:0},{t:'مدين',w:100,n:1},{t:'دائن',w:100,n:1},{t:'الرصيد',w:116,n:1}];
  cols[1].w=inner-cols.reduce((s,c)=>s+c.w,0);
@@ -566,7 +570,7 @@ async function buildPdf(o){
  const page=()=>{const cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const g=cv.getContext('2d');g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,W,H);const p={cv,g};pages.push(p);return p};
  const head=(g,y)=>{g.fillStyle=TEAL;g.fillRect(M,y,inner,RH+2);for(const c of cols)c.n?T(g,c.t,c.l+8,y+RH/2+1,{c:'#fff',b:1,a:'left'}):T(g,c.t,c.r-8,y+RH/2+1,{c:'#fff',b:1});return y+RH+2};
  const row=(g,y,r,k)=>{if(k%2){g.fillStyle='#f2f6f7';g.fillRect(M,y,inner,RH)}g.strokeStyle='#dde3e6';g.lineWidth=1;g.beginPath();g.moveTo(M,y+RH);g.lineTo(W-M,y+RH);g.stroke();
-  const m=y+RH/2;T(g,r.date?dmy(r.date):'',cols[0].r-8,m,{s:12,c:MUTE});const rc=r.ret?'#b42318':null;T(g,fit(g,String(r.desc||''),cols[1].w-16),cols[1].r-8,m,{c:rc||(r.open?MUTE:INK),b:r.open?1:0});
+  const m=y+RH/2;T(g,r.date?dmy(r.date):'',cols[0].r-8,m,{s:12,c:MUTE});const rc=r.ret?'#b42318':null;const ds=String(r.desc||''),qm=r.open?null:ds.match(QTY_RE);if(qm){g.font='700 13px '+F;const wq=g.measureText(qm[1]).width;g.font='400 13px '+F;const wsp=g.measureText(' ').width;const rest=ds.slice(qm[1].length).trimStart();T(g,qm[1],cols[1].r-8,m,{c:rc||QTY,b:1,ltr:1});T(g,fit(g,rest,cols[1].w-16-wq-wsp),cols[1].r-8-wq-wsp,m,{c:rc||INK})}else T(g,fit(g,ds,cols[1].w-16),cols[1].r-8,m,{c:rc||(r.open?MUTE:INK),b:r.open?1:0});
   N(g,r.d||'',cols[2],m,{c:rc});N(g,r.c||'',cols[3],m,{c:rc});N(g,r.b,cols[4],m,{b:1})};
  const cont=g=>{T(g,'كشف حساب: '+o.acc+' (تابع)',W-M,M+10,{s:14,b:1});return M+32};
  let p=page(),g=p.g,y=M;
