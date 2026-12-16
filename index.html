@@ -652,7 +652,12 @@ else{
  st.sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>onSession(s),0)});
  st.sb.auth.getSession().then(({data})=>onSession(data.session));
 }
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+ const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+ const idle=()=>!document.querySelector('dialog[open]')&&!['fDesc','fDeb','fCre','fQty'].some(id=>$(id)&&$(id).value.trim()&&$(id).value!==autoDesc&&$(id).value!==autoAmt);
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||reloaded)return;if(idle()){reloaded=true;location.reload()}else toast('فيه تحديث جديد، هيظهر لما تقفل وتفتح الكشكول')});
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{}));
+}
 }
 </script>
 </body>
