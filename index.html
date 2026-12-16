@@ -8,18 +8,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="الكشكول">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#13254a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* الشكل 2: حديث فاتح */
-:root{color-scheme:light;--page:#f6f8fa;--bg:#ffffff;--ink:#14161a;--mute:#5b6670;--teal:#0b5d63;--band:#0b5d63;--rule:#e3e8ec;--soft:#f2f6f7;--red:#b42318;--field:#f8fafb;--card:#ffffff;--shadow:0 2px 8px rgba(16,24,40,.05)}
+/* التصميم 3: بنكي رسمي */
+:root{color-scheme:light;--page:#f4f5f7;--bg:#ffffff;--ink:#14161a;--mute:#5b6670;--teal:#13254a;--band:#13254a;--gold:#c9a24a;--rule:#d5d9e0;--soft:#eef0f4;--red:#c62828;--field:#ffffff;--card:#ffffff;--shadow:0 1px 3px rgba(16,24,40,.08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select{font:inherit;color:inherit}
 header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 22px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -109,32 +109,35 @@ form.add.retm .pri{background:var(--red)}
 @media(max-width:760px){form.add.retm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add .w{grid-column:1/-1}form.add .pri{grid-column:1/-1}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fig.main{grid-column:1/-1}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-/* حديث فاتح: كروت بيضا مدورة */
-body{background:var(--page)}
-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--rule)}
-h1{color:var(--teal)}
-.acc select{background:var(--soft);border:1px solid var(--rule)}
-.hb{border:1px solid var(--rule);color:var(--teal);background:#fff}
-.figs{gap:14px}
-.fig{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+/* بنكي رسمي: كحلي ودهبي وزوايا حادة وجدول مقفول */
+body{background:var(--page);font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-size:15px}
+header{background:var(--band);color:#fff;border-bottom:4px solid var(--gold)}
+h1{color:#fff}
+.acc select{background:#fff;color:#14161a;border:0;border-radius:4px}
+.hb{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent;border-radius:4px}
+.figs{gap:12px}
+.fig{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:12px 14px;box-shadow:var(--shadow)}
 .fig small{color:var(--mute);opacity:1}.fig em{color:var(--mute);opacity:1}
-.fig.main{background:var(--teal);border-color:var(--teal);color:#fff}
-.fig.main small,.fig.main em{color:#cfe7e8}
+.fig.main{background:var(--gold);border-color:var(--gold);color:var(--teal)}
+.fig.main small,.fig.main em{color:var(--teal);opacity:.85}
 .fig .rt{color:var(--red)}
-form.add{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:14px;box-shadow:var(--shadow)}
-.mode button{background:#fff}
+form.add{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px;margin-top:14px;box-shadow:var(--shadow);border-bottom:2px solid var(--teal)}
+input,select.f,.sec,.del,.chk,.pri,dialog,.ilist,.sheet,.closing,.warn{border-radius:4px}
+.mode button{background:#fff;border-radius:4px}
+.pri{background:var(--gold);color:var(--teal)}
+form.add.retm .pri{background:var(--red);color:#fff}
+.tabs button.on{background:var(--teal);color:#fff}
 input:focus,select:focus{background:#fff}
-table{border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-th{background:var(--page)}
-td{border-bottom-color:#eef1f3}
-tbody tr:last-child td{border-bottom:0}
-tr.ret td{background:#fff5f4}
-tfoot td{border-top:1px solid var(--rule)}
-.sheet{background:var(--page)}
-.sheet table{box-shadow:none}
-.closing{background:#fff}
-#auth{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px;box-shadow:var(--shadow);width:min(420px,calc(100% - 32px))}
-dialog{background:#fff}
+table{border-collapse:collapse;background:#fff;border:1px solid var(--rule)}
+th{background:var(--teal);color:#fff;font-weight:600;border:1px solid var(--teal)}
+td{border:1px solid var(--rule)}
+tr.ret td{color:var(--red);background:#fff4f3}
+tfoot td{border-top:2px solid var(--teal);background:var(--soft)}
+.sheet{background:#fff}
+.sheet .co{color:var(--teal)}
+.closing{background:#fff;border-color:var(--teal)}
+dialog{background:#fff;border-top:4px solid var(--gold)}
+#auth{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--gold);border-radius:4px;padding:22px;box-shadow:var(--shadow);width:min(420px,calc(100% - 32px))}
 .ilist{background:#fff}
 </style>
 </head>
@@ -548,8 +551,8 @@ $('sF').onsubmit=async e=>{
 };
 
 async function buildPdf(o){
- const W=794,H=1123,S=2,M=40,F='"IBM Plex Sans Arabic",system-ui,sans-serif',inner=W-2*M,RH=26,TEAL='#0b5d63',MUTE='#5b6670',INK='#14161a';
- try{await Promise.all([document.fonts.load('400 16px "IBM Plex Sans Arabic"'),document.fonts.load('700 16px "IBM Plex Sans Arabic"')])}catch(x){}
+ const W=794,H=1123,S=2,M=40,F='"Noto Kufi Arabic",system-ui,sans-serif',inner=W-2*M,RH=26,TEAL='#13254a',GOLD='#c9a24a',MUTE='#5b6670',INK='#14161a';
+ try{await Promise.all([document.fonts.load('400 16px "Noto Kufi Arabic"'),document.fonts.load('700 16px "Noto Kufi Arabic"')])}catch(x){}
  const cols=[{t:'التاريخ',w:92},{t:'البيان',w:0},{t:'مدين',w:100,n:1},{t:'دائن',w:100,n:1},{t:'الرصيد',w:116,n:1}];
  cols[1].w=inner-cols.reduce((s,c)=>s+c.w,0);
  let cx=W-M;for(const c of cols){c.r=cx;c.l=cx-c.w;cx=c.l}
@@ -567,7 +570,7 @@ async function buildPdf(o){
  if(o.company){T(g,o.company,W-M,y+12,{s:20,b:1,c:TEAL});y+=36}
  T(g,'كشف حساب',W-M,y+16,{s:28,b:1});T(g,'تاريخ الطباعة: '+dmy(today()),M,y+16,{s:12,c:MUTE,a:'left'});y+=44;
  T(g,'الحساب: '+o.acc,W-M,y+10,{s:16,b:1});y+=28;T(g,o.period,W-M,y+10,{s:13,c:MUTE});y+=26;
- g.fillStyle=TEAL;g.fillRect(M,y,inner,2);y+=16;y=head(g,y);
+ g.fillStyle=GOLD;g.fillRect(M,y,inner,3);y+=16;y=head(g,y);
  const bottom=H-M-26,rows=[{desc:'رصيد أول المدة',d:'',c:'',b:o.opening,open:1},...o.rows];
  rows.forEach((r,k)=>{if(y+RH>bottom){p=page();g=p.g;y=head(g,cont(g))}row(g,y,r,k);y+=RH});
  if(y+RH+(o.tr?110:84)>bottom){p=page();g=p.g;y=cont(g)}
